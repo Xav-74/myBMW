@@ -856,36 +856,22 @@
 		jeedom.cmd.update['#tireRearRight_pressure_id#']({display_value:'#tireRearRight_pressure#'});
 
 
-		//----- Messages
+		//----- Messages Check Control -> voyants (la liste Services ci-dessous est inchangée)
+		var ccIcons#id# = { oil: 'Huile moteur', brake: 'Freins', tire: 'Pression des pneus', washingfluid: 'Liquide de lave-glace', vehicle: 'Statut Véhicule' };
 		jeedom.cmd.update['#vehicleMessages_id#'] = function(_options) {
-			var messages = jQuery.parseJSON(_options.display_value);
-			
-			jQuery.each(messages.checkControlMessages,function(key,message){
-				if ( message.type == "ENGINE_OIL" ) {
-					//if ( message.severity == "OK" ) { $('.icon_oil#id#').empty().append('<img src="plugins/myBMW/core/img/oil_grey.png" height="50" title="Huile moteur - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( (message.severity == "LOW" && message.description != '') || message.severity == "MEDIUM" ) { $('.icon_oil#id#').empty().append('<img src="plugins/myBMW/core/img/oil_orange.png" height="50" title="Huile moteur - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( message.severity == "HIGH" || message.severity == "CRITICAL" ) { $('.icon_oil#id#').empty().append('<img src="plugins/myBMW/core/img/oil_red.png" height="50" title="Huile moteur - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-				}
-				if ( message.type == "BRAKE_FLUID" ) {
-					//if ( message.severity == "OK" ) { $('.icon_brake#id#').empty().append('<img src="plugins/myBMW/core/img/brake_grey.png" height="50" title="Freins - Criticité : '+message.severity+'<br/>'+message.description+'"/>'); }
-					if ( (message.severity == "LOW" && message.description != '') || message.severity == "MEDIUM" ) { $('.icon_brake#id#').empty().append('<img src="plugins/myBMW/core/img/brake_orange.png" height="50" title="Freins - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( message.severity == "HIGH" || message.severity == "CRITICAL" ) { $('.icon_brake#id#').empty().append('<img src="plugins/myBMW/core/img/brake_red.png" height="50" title="Freins - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-				}
-				if ( message.type == "TIRE_PRESSURE" ) {
-					//if ( message.severity == "OK" ) { $('.icon_tire#id#').empty().append('<img src="plugins/myBMW/core/img/tire_grey.png" height="50" title="Pression des pneus - Criticité : '+message.severity+'<br/>'+message.description+'"/>'); }
-					if ( (message.severity == "LOW" && message.description != '') || message.severity == "MEDIUM" ) { $('.icon_tire#id#').empty().append('<img src="plugins/myBMW/core/img/tire_orange.png" height="50" title="Pression des pneus - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( message.severity == "HIGH" || message.severity == "CRITICAL" ) { $('.icon_tire#id#').empty().append('<img src="plugins/myBMW/core/img/tire_red.png" height="50" title="Pression des pneus - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-				}
-				if ( message.type == "WASHING_FLUID" ) {
-					//if ( message.severity == "OK" ) { $('.icon_vehicle#id#').empty().append('<img src="plugins/myBMW/core/img/washingfluid_grey.png" height="50" title="Liquide de lave-glace - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( (message.severity == "LOW" && message.description != '') || message.severity == "MEDIUM" ) { $('.icon_washingfluid#id#').empty().append('<img src="plugins/myBMW/core/img/washingfluid_orange.png" height="50"  title="Liquide de lave-glace - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( message.severity == "HIGH" || message.severity == "CRITICAL" ) { $('.icon_washingfluid#id#').empty().append('<img src="plugins/myBMW/core/img/washingfluid_red.png" height="50"  title="Liquide de lave-glace - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-				}
-				if ( message.type == "VEHICLE_CHECK" ) {
-					//if ( message.severity == "OK" ) { $('.icon_vehicle#id#').empty().append('<img src="plugins/myBMW/core/img/vehicle_grey.png" height="50" title="Véhicule - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( (message.severity == "LOW" && message.description != '') || message.severity == "MEDIUM" ) { $('.icon_vehicle#id#').empty().append('<img src="plugins/myBMW/core/img/vehicle_orange.png" height="50"  title="Véhicule - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-					if ( message.severity == "HIGH" || message.severity == "CRITICAL" ) { $('.icon_vehicle#id#').empty().append('<img src="plugins/myBMW/core/img/vehicle_red.png" height="50"  title="Véhicule - Criticité : '+message.severity+'<br/>'+message.description+'">'); }
-				}
+			var messages = {};
+			try { messages = JSON.parse(_options.display_value) || {}; } catch (e) { messages = {}; }
+			messages.requiredServices = messages.requiredServices || [];
+			var cc = messages.checkControlMessages || [];
+			var icons = messages.icons || {};
+
+			// Voyants : icône et niveau calculés côté PHP (cc_codes + correspondance CC-ID), gris si aucun message
+			jQuery.each(ccIcons#id#, function(icon, label) {
+				var level = icons[icon] || 'grey';
+				var txt = [];
+				jQuery.each(cc, function(k, m) { if (m.icon == icon) { txt.push(m.description); } });
+				var title = label + (txt.length ? ' :<br/>' + txt.join('<br/>') : ' OK');
+				$('.icon_'+icon+'#id#').empty().append('<img src="plugins/myBMW/core/img/'+icon+'_'+level+'.png" height="50" title="'+title+'"/>');
 			});
 				
 			var table_html= "";
@@ -936,7 +922,7 @@
 		dateDebut.setDate(dateDebut.getDate() - 60);		// Historique sur les 60 derniers jours
 		dateDebut = formattedDateForCode(dateDebut);
 				
-		var km_chart#id# = new Highcharts.chart('km_chart#id#', {
+		var km_chart#id# = Highcharts.chart('km_chart#id#', {
 			
 			chart: {
 				zoomType: 'x',
@@ -1000,7 +986,7 @@
 			}
 		});
 
-		var fuel_chart#id# = new Highcharts.chart('fuel_chart#id#', {
+		var fuel_chart#id# = Highcharts.chart('fuel_chart#id#', {
 			
 			chart: {
 				zoomType: 'x',
@@ -1064,7 +1050,7 @@
 			}
 		});
 
-		var charge_chart#id# = new Highcharts.chart('charge_chart#id#', {
+		var charge_chart#id# = Highcharts.chart('charge_chart#id#', {
 			
 			chart: {
 				zoomType: 'x',
@@ -1249,7 +1235,7 @@
 		}
 		jeedom.cmd.update['#chargingSessions_id#']({display_value:'#chargingSessions#'});
 
-		var charge_sessions_chart#id# = new Highcharts.chart('charge_sessions_chart#id#', {
+		var charge_sessions_chart#id# = Highcharts.chart('charge_sessions_chart#id#', {
 			
 			chart: {
 				type: 'column',
@@ -1373,7 +1359,7 @@
 		}
 		jeedom.cmd.update['#drivingStats_id#']({display_value:'#drivingStats#'});
 			
-		var drivingStats_chart#id# = new Highcharts.chart('drivingStats_chart#id#', {
+		var drivingStats_chart#id# = Highcharts.chart('drivingStats_chart#id#', {
 			
 			chart: {
 				type: 'pie',
@@ -1460,7 +1446,7 @@
 		}
 		jeedom.cmd.update['#trips_id#']({display_value:'#trips#'});
 
-		var trips_chart#id# = new Highcharts.chart('trips_chart#id#', {
+		var trips_chart#id# = Highcharts.chart('trips_chart#id#', {
 			
 			chart: {
 				type: 'column',

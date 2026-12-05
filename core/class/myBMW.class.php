@@ -752,6 +752,10 @@ class myBMW extends eqLogic {
             /* ---- Localisation ---- */
             'gps_coordinates'          => array('vehicle.cabin.infotainment.navigation.currentLocation.latitude',
                                                 'vehicle.cabin.infotainment.navigation.currentLocation.longitude'),
+
+            /* ---- Messages Check Control et entretien (non streamables : REST uniquement) ---- */
+            'vehicleMessages'          => array('vehicle.status.checkControlMessages',
+                                                'vehicle.status.conditionBasedServices'),
         );
     }
 
@@ -771,6 +775,18 @@ class myBMW extends eqLogic {
             if ($val === null) { continue; }
 
             $this->checkAndUpdateCmd($id, $updatedCmds[$id] = $val);
+
+            if ($id === 'vehicleMessages') {
+                // Commande alimentée par deux descripteurs : on les cite tous et on résume le contenu
+                $sources = array();
+                foreach ((array) $keys as $k) { if (array_key_exists($k, $data)) { $sources[] = $k.(isset($data[$k]['value']) ? '' : ' (null)'); } }
+                $m = json_decode($val, true);
+                log::add('myBMW', 'debug', $prefix.implode(' + ', $sources).' -> '.$id.' = '
+                    .count(isset($m['checkControlMessages']) ? $m['checkControlMessages'] : array()).' Check Control message(s), '
+                    .count(isset($m['requiredServices']) ? $m['requiredServices'] : array()).' service item(s), warning lights '
+                    .json_encode((object) (isset($m['icons']) ? $m['icons'] : array())));
+                continue;
+            }
             log::add('myBMW', 'debug', $prefix.(isset($cmdSources[$id]) ? $cmdSources[$id] : '(no data)').' -> '.$id.' = '.substr((string) $val, 0, 60));
         }
 
@@ -835,6 +851,9 @@ class myBMW extends eqLogic {
 
             case 'doorLockState':                                // absent en REST : on garde la valeur reçue par MQTT
                 return ($v === null) ? null : strtoupper((string) $v);
+
+            case 'vehicleMessages':
+                return $this->tdMessages($data);
         }
 
         if (strpos($id, 'tire') === 0) {                         // kPa -> bar
@@ -856,6 +875,176 @@ class myBMW extends eqLogic {
 
         if (is_numeric($latitude) && is_numeric($longitude)) { return $latitude.','.$longitude; }
         return $full ? 'not available' : null;
+    }
+
+	/* Messages véhicule : Check Control + entretien (CBS) + état des voyants du widget */
+    private function tdMessages(array $data)
+    {
+        $ccKey  = 'vehicle.status.checkControlMessages';
+        $cbsKey = 'vehicle.status.conditionBasedServices';
+        $hasCc  = array_key_exists($ccKey, $data);
+        $hasCbs = array_key_exists($cbsKey, $data);
+        if (!$hasCc && !$hasCbs) { return null; }                // conteneur sans ces clés : on garde l'ancienne valeur
+
+        $old = json_decode((string) $this->tdLastValue('vehicleMessages'), true);
+        if (!is_array($old)) { $old = array(); }
+
+        // Check Control : null = plus aucun message (BMW vide la liste)
+        if ($hasCc) {
+            $cc = $this->tdCheckControl(isset($data[$ccKey]['value']) ? $data[$ccKey]['value'] : null);
+        } else {
+            $cc = array();
+            if (isset($old['checkControlMessages']) && is_array($old['checkControlMessages'])) {
+                foreach ($old['checkControlMessages'] as $m) { if (isset($m['icon'])) { $cc[] = $m; } }   // ignore l'ancien format
+            }
+        }
+
+        // Entretien : une valeur absente n'efface pas la liste connue
+        $cbs = ($hasCbs && isset($data[$cbsKey]['value'])) ? $this->tdServices($data[$cbsKey]['value']) : null;
+        if ($cbs === null) {
+            $cbs = (isset($old['requiredServices']) && is_array($old['requiredServices'])) ? $old['requiredServices'] : array();
+        }
+
+        return json_encode(array(
+            'checkControlMessages' => $cc,
+            'requiredServices'     => $cbs,
+            'icons'                => (object) $this->tdCcIcons($cc),
+        ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /* Libellés Check Control (CC-ID -> texte français), data/cc_codes.json */
+    private static function tdCcLabels()
+    {
+        static $labels = null;
+        if ($labels === null) {
+            $json   = json_decode((string) @file_get_contents(dirname(__FILE__).'/../../data/cc_codes.json'), true);
+            $labels = (is_array($json) && isset($json['codes'])) ? $json['codes'] : array();
+        }
+        return $labels;
+    }
+
+    /* Voyant et niveau d'un message Check Control. icon null = message purement informatif */
+    private static function tdCcLevel($id, $status, $text = '', $known = true)
+    {
+        $map = array(
+            'oil'          => array('orange' => array(27, 182, 400, 2064),
+                                    'red'    => array(28, 212, 427)),
+            'brake'        => array('orange' => array(24, 71, 328, 352, 601, 602, 603),
+                                    'red'    => array(42, 74, 236, 353, 604)),
+            'tire'         => array('orange' => array(50, 139, 140, 141, 142, 143, 144, 145, 149, 192, 265, 327, 334, 364),
+                                    'red'    => array(63, 147, 384, 608, 609, 610, 611)),
+            'washingfluid' => array('orange' => array(164),
+                                    'red'    => array(183)),
+            'vehicle'      => array('orange' => array(492),         // AdBlue réserve faible + tout CC-ID non classé ailleurs
+                                    'red'    => array(30, 39, 97, 105, 108, 109, 207, 367, 391, 493, 506, 569, 585, 586)),   // dont AdBlue critique / incorrect
+        );
+        $info = array(13, 25, 113, 167, 206, 285, 335, 437, 577, 589, 590);
+
+        $id = (int) $id;
+        if (in_array($id, $info, true)) { return array(null, null); }
+
+        $icon = 'vehicle'; $level = 'orange'; $mapped = false;
+        foreach ($map as $i => $levels) {
+            if (in_array($id, $levels['red'], true))    { $icon = $i; $level = 'red'; $mapped = true; break; }
+            if (in_array($id, $levels['orange'], true)) { $icon = $i; $level = 'orange'; $mapped = true; break; }
+        }
+
+        // CC-ID absent de cc_codes.json (gammes récentes) : voyant déduit du texte anglais de BMW, niveau orange
+        if (!$mapped && !$known && $text !== '') {
+            $keywords = array(
+                'oil'          => '/engine oil|oil level|oil pressure/i',
+                'brake'        => '/brake (pad|lining|fluid|system)|braking system/i',
+                'tire'         => '/\btyres?\b|\btires?\b/i',
+                'washingfluid' => '/washer|washing fluid/i',
+            );
+            foreach ($keywords as $i => $pattern) {
+                if (preg_match($pattern, $text)) { $icon = $i; break; }
+            }
+        }
+        // Si BMW renseigne un jour une criticité, elle peut aggraver le niveau
+        if (in_array(strtoupper((string) $status), array('HIGH', 'CRITICAL'), true)) { $level = 'red'; }
+        return array($icon, $level);
+    }
+
+    /* État des voyants : array(icone => 'orange'|'red'). Plusieurs messages : le plus grave l'emporte */
+    private function tdCcIcons(array $messages)
+    {
+        $icons = array();
+        foreach ($messages as $m) {
+            if (empty($m['icon'])) { continue; }
+            if (!isset($icons[$m['icon']]) || $m['level'] === 'red') { $icons[$m['icon']] = $m['level']; }
+        }
+        return $icons;
+    }
+
+    /* vehicle.status.checkControlMessages : chaîne JSON
+       [{"id":574,"messageType":"CCM","status":"NULL","text":"...","unitOfLengthRemaining":"53528","date":null,"title":null}]
+       unitOfLengthRemaining = kilométrage au moment de l'affichage (pas une distance restante) */
+    private function tdCheckControl($raw)
+    {
+        $out  = array();
+        $list = is_string($raw) ? json_decode($raw, true) : $raw;
+        if (!is_array($list)) { return $out; }                    // null ou illisible : aucun message
+        if (isset($list['id']) || isset($list['text'])) { $list = array($list); }
+        $labels = self::tdCcLabels();
+
+        foreach ($list as $m) {
+            if (!is_array($m)) { continue; }
+            $id     = isset($m['id']) ? (string) $m['id'] : '';
+            $status = (isset($m['status']) && $m['status'] !== 'NULL') ? (string) $m['status'] : '';
+            $text   = (isset($m['text']) && $m['text'] !== '-') ? $this->tdSafeText($m['text']) : '';
+            list($icon, $level) = self::tdCcLevel($id, $status, $text, isset($labels[$id]));
+            $out[] = array(
+                'id'          => $id,
+                'type'        => isset($m['messageType']) ? $this->tdSafeText($m['messageType']) : 'CCM',
+                'severity'    => $this->tdSafeText($status),
+                'icon'        => $icon,
+                'level'       => $level,
+                'description' => isset($labels[$id]) ? $this->tdSafeText($labels[$id])
+                                                     : ($text !== '' ? $text : 'Message Check Control n°'.$id),
+                'text'        => $text,                                         // texte BMW d'origine (anglais)
+                'mileage'     => (isset($m['unitOfLengthRemaining']) && is_numeric($m['unitOfLengthRemaining']))
+                                 ? (int) $m['unitOfLengthRemaining'] : null,
+            );
+        }
+        return $out;
+    }
+
+    /* vehicle.status.conditionBasedServices : format attendu par la tuile Services du panel */
+    private function tdServices($raw)
+    {
+        $months = array(1 => '- Janvier', '- Février', '- Mars', '- Avril', '- Mai', '- Juin',
+                        '- Juillet', '- Août', '- Septembre', '- Octobre', '- Novembre', '- Décembre');
+        $titles = array('Engine oil' => 'Huile moteur', 'Brake fluid' => 'Liquide de frein',
+                        'Vehicle check' => 'Révision', 'Vehicle tuv' => 'Contrôle technique',
+                        'Brake pads front' => 'Plaquettes de frein avant', 'Brake pads rear' => 'Plaquettes de frein arrière',
+                        'Tire year front' => 'Usure pneus avant', 'Tire year rear' => 'Usure pneus arrière',
+                        'Washing fluid' => 'Liquide de lave-glace');
+
+        $out  = array();
+        $list = is_string($raw) ? json_decode($raw, true) : $raw;
+        if (!is_array($list)) { return null; }                    // illisible : on garde la liste connue
+        foreach ($list as $s) {
+            if (!is_array($s)) { continue; }
+            $date = '';
+            if (!empty($s['date']) && strpos($s['date'], '-') !== false) {
+                list($year, $month) = explode('-', $s['date']);
+                $date = $months[(int) $month].' '.$year;
+            }
+            $km    = (!empty($s['unitOfLengthRemaining']) && $s['unitOfLengthRemaining'] !== '-') ? ' ou '.$s['unitOfLengthRemaining'].' km' : '';
+            $title = isset($s['title']) ? $s['title'] : '';
+            $out[] = array('type' => 'SERVICE ', 'date' => $date, 'mileage' => $km,
+                           'state' => isset($s['status']) ? $s['status'] : '',
+                           'title' => isset($titles[$title]) ? $titles[$title] : $title,
+                           'description' => 'La prochaine maintenance arrive à échéance à la date définie'.($km === '' ? '' : ' ou au kilométrage défini'));
+        }
+        return $out;
+    }
+
+    /* Texte sûr dans une chaîne JavaScript entre apostrophes et dans un attribut title */
+    private function tdSafeText($s)
+    {
+        return trim(str_replace(array("'", '"', '\\', '<', '>', "\r", "\n"), array('’', '”', '/', '‹', '›', ' ', ' '), (string) $s));
     }
 
 	/* Commandes calculées */
@@ -924,9 +1113,17 @@ class myBMW extends eqLogic {
 	public function refreshVehicleInfos()
 	{
 		$myConnection = $this->getConnection();
+
+		// Conteneur créé avec un autre catalogue (mise à jour du plugin) : on le remplace avant de l'interroger
+		if (!$myConnection->isContainerUpToDate()) {
+			log::add('myBMW', 'debug', '| Container outdated or missing : replacing it');
+			$container = $myConnection->getContainer();
+			log::add('myBMW', $this->getLogLevelFromHttpStatus($container->httpCode, ['200 - OK', '201 - CREATED']), '| Result getContainer() : ['.$container->httpCode.'] '.$container->body);
+		}
+
 		$result = $myConnection->getTelematicData();
 		$vehicle = json_decode($result->body, true);
-		
+
 		if (isset($vehicle['telematicData']) && !isset($vehicle['exveErrorId'])) {
             $this->applyTelematicData($vehicle['telematicData'], true, 'REST');
         } else {
