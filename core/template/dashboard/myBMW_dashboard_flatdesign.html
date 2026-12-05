@@ -1,218 +1,273 @@
-<div id="myBMW_widget_flat_ID" class="eqLogic-widget eqLogic noResize myBMW_widget_flat myBMW_widget_flat_#id# myBMW" style="min-width:385px !important; max-width:385px !important; min-height:637px; max-height:637px; text-align:center; border:#border#; border-radius:#border-radius#; background-color:#background-color#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
+<div class="eqLogic-widget eqLogic noResize myBMW myBMW_widget_flat myBMW_widget_flat_#id#" style="min-width:385px !important; max-width:385px !important; min-height:506px; max-height:506px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
 
-	<div class="text-center widget-name">
-		<span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
-	   	<a href="#eqLink#" class="reportModeHidden" style="color:var(--eqTitle-color)!important;"><img class="logo_car#id#" id="logo" src=""></img> #name_display# <span class="object_name">#object_name#</span></a>
-	   	<span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#" onclick="jeedom.cmd.execute({id: #refresh_id#});">
-		   <i class="fas fa-sync" style="color:var(--eqTitle-color)!important;"></i>
-	   	</span>
-	</div>
-			
-	<div class="container-fluid">
-		
-		<div>
-			
-			<div class="col-xs-6" id="tile" style="height:100px; width: 183px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Verrouillage</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-unlock-alt"></i></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#doorLockState_id#"></span></div>
-			</div>
-			
-			<div class="col-xs-6" id="tile" style="height:100px; width:183px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Sécurité</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-shield-alt"></i></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="securisedMode#id#"></span></div>
-			</div>
-			
-			<div class="col-xs-6 all_info_display#id#" id="tile" style="height:100px; width:183px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Toutes les portes</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><img src="plugins/myBMW/core/img/doors_blue.png" style="height:24px"></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#allDoorsState_id#"></span></div>
-			</div>
-			
-			<div class="col-xs-6 all_info_display#id#" id="tile" style="height:100px; width:183px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Toutes les fenêtres</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><img src="plugins/myBMW/core/img/windows_blue.png" style="height:24px"></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#allWindowsState_id#"></span></div>
-			</div>
-							
-			<div class="col-xs-2 cmd-widget" id="tile" style="height:50px; width:80px;">
-				<div id="picture" style="height:30px; width:80px; padding-top: 8px;"><i class="Cmd#presence_id#"></i></div>
-				<div id="distance" style="height:20px; width:80px; padding-top: 3px;"><span class="Cmd#distance_id#"></span></div>
-			</div>
-			
-			<div class="col-xs-10" id="tile" style="height:50px; width:286px;">
-				<div class="col-xs-1"></div>
-				<div class="col-xs-2" style="padding:5px !important;"><span class="icon_oil#id#"><img src="plugins/myBMW/core/img/oil_grey.png" height="40" title="Huile moteur OK"/></span></div>
-				<div class="col-xs-2" style="padding:5px !important;"><span class="icon_brake#id#"><img src="plugins/myBMW/core/img/brake_grey.png" height="40" title="Freins OK"/></span></div>
-				<div class="col-xs-2" style="padding:5px !important;"><span class="icon_tire#id#"><img src="plugins/myBMW/core/img/tire_grey.png" height="40" title="Pression des pneus OK"/></span></div>
-				<div class="col-xs-2" style="padding:5px !important;"><span class="icon_washingfluid#id#"><img src="plugins/myBMW/core/img/washingfluid_grey.png" height="40" title="Liquide de lave-glace OK"/></span></div>
-				<div class="col-xs-2" style="padding:5px !important;"><span class="icon_vehicle#id#"><img src="plugins/myBMW/core/img/vehicle_grey.png" height="40" title="Statut Véhicule OK"/></span></div>
-				<div class="col-xs-1"></div>
-			</div>
-			
-			<div class="col-xs-4 combustion_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Niveau carburant</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-gas-pump"></i></div>
-				<div class="col-xs-12 #remaining_fuel_history#" id="value_tile" style="height:50px;" data-cmd_id="#remaining_fuel_id#"><span class="Cmd#remaining_fuel_id#"></span><span id="titre_tile"> #fuel_value_unit#id##</span></div>
-			</div>
-			
-			<div class="col-xs-4 combustion_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Km restants (thermique)</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-map-pin"></i></div>
-				<div class="col-xs-12 " id="value_tile" style="height:50px;"><span class="Cmd#beRemainingRangeFuelKm_id#"></span><span id="titre_tile"> km</span></div>
-			</div>
-			
-			<div class="col-xs-4 electric_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Batterie</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-car-battery"></i></div>
-				<div class="col-xs-12 #chargingLevelHv_history#" id="value_tile" style="height:50px;" data-cmd_id="#chargingLevelHv_id#"><span class="Cmd#chargingLevelHv_id#"></span><span id="titre_tile"> %</span></div>				
-			</div>
-							
-			<div class="col-xs-4 electric_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Km restants (électrique)</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-map-pin"></i></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#beRemainingRangeElectric_id#"></span><span id="titre_tile"> km</span></div>				
-			</div>
-			
-			<div class="col-xs-4 electric_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Prise</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-plug"></i></div>
-				<div class="col-xs-12" id="value_tile" style="height:50px;"><span class="Cmd#connectorStatus_id#"></span></div>				
-			</div>
-			
-			<div class="col-xs-4 electric_engine#id#" id="tile" style="height:100px; width:120px;">
-				<div class="col-xs-8" id="titre_tile" style="height:50px;">Recharge</div>
-				<div class="col-xs-4" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-charging-station"></i></div>
-				<div class="col-xs-12" id="value_tile" style="height:30px;"><span class="Cmd#chargingStatus_id#"></span></div>
-				<div class="col-xs-12" id="value_tile_2" style="height:20px;"><span class="Cmd#chargingTarget_id#"></span><span class="Cmd#chargingEndTime_id#"></span></div>
-			</div>
-					
-			<div class="col-xs-12 tile_action#id#" id="tile" style="height:100px; width:372px;">
-				
-				<div class="col-xs-2" id="icon_tile" style="height:50px;"><i class="fas fa-lg fa-cogs"></i></div>
-				<div class="col-xs-10" id="titre_tile_2" style="height:50px;">Actions</div>
-			
-				<!-- <button class="btn cmd action" data-cmd_id="#refresh_id#" title="Rafraichir" onclick="jeedom.cmd.execute({id: #refresh_id#});" style="color: var(--txt-color) !important;"><i class="fa-lg icon fas fa-sync-alt"></i></button> -->
-				<button id="doorLock_btn#id#" class="btn cmd action" data-cmd_id="#doorLock_id#" title="Verrouiller" onclick="jeedom.cmd.execute({id: #doorLock_id#});"><i class="fa-lg icon fas fa-lock"></i></button>
-				<button id="doorUnlock_btn#id#" class="btn cmd action" data-cmd_id="#doorUnlock_id#" title="Déverrouiller" onclick="jeedom.cmd.execute({id: #doorUnlock_id#});"><i class="fa-lg icon fas fa-lock-open"></i></button>
-				<button id="climate_btn#id#" class="btn cmd action" data-cmd_id="#climateNow_id#" title="Ventiler" onclick="jeedom.cmd.execute({id: #climateNow_id#});"><i class="fa-lg icon fas fa-fan"></i></button>
-				<button id="stopclimate_btn#id#" class="btn cmd action" data-cmd_id="#stopClimateNow_id#" title="Stop Ventiler" onclick="jeedom.cmd.execute({id: #stopClimateNow_id#});"><i class="fa-lg icon fas fa-ban"></i></button>
-				<button id="charge_btn#id#" class="btn cmd action" data-cmd_id="#chargeNow_id#" title="Charger" onclick="jeedom.cmd.execute({id: #chargeNow_id#});"><i class="fa-lg icon fas fa-charging-station"></i></button>
-				<button id="stopcharge_btn#id#" class="btn cmd action" data-cmd_id="#stopChargeNow_id#" title="Stop Charger" onclick="jeedom.cmd.execute({id: #stopChargeNow_id#});"><i class="fa-lg icon fas fa-power-off"></i></button>
-				<button id="lightFlash_btn#id#" class="btn cmd action" data-cmd_id="#lightFlash_id#" title="Appel de phares" onclick="jeedom.cmd.execute({id: #lightFlash_id#});"><i class="fa-lg icon fas fa-lightbulb"></i></button>
-				<button id="hornBlow_btn#id#" class="btn cmd action" data-cmd_id="#hornBlow_id#" title="Klaxonner" onclick="jeedom.cmd.execute({id: #hornBlow_id#});"><i class="fa-lg icon fas fa-volume-up"></i></button>
-				<button id="vehicleFinder_btn#id#" class="btn cmd action" data-cmd_id="#vehicleFinder_id#" title="Recherche véhicule"><i class="fa-lg icon fas fa-map-marked"></i></button>
-				<script>
-					$('.cmd[data-cmd_id=#vehicleFinder_id#]').on('click', function () {
-						$('#md_modal').dialog({title: "Recherche Véhicule"});
-						$('#md_modal').load('index.php?v=d&plugin=myBMW&modal=VehicleFinder.myBMW&eqLogic_id='+'#id#').dialog('open');
-					});
-				</script>
-				<button id="sendPOI_btn#id#" class="btn cmd action" data-cmd_id="#sendPOI_id#" title="Envoi POI"><i class="fa-lg icon fas fa-map-marker-alt"></i></button>
-				<script>
-					$('.cmd[data-cmd_id=#sendPOI_id#]').on('click', function () {
-						$('body').append('<div id="mod_sendPOI" style="overflow-x: hidden; overflow-y: hidden;"/>');
-						$("#mod_sendPOI").dialog({
-								title: "Envoi POI",
-								closeText: '',
-								autoOpen: false,
-								modal: true,
-								height: 240,
-								width: 447
-						});
-						jQuery.ajaxSetup({async: false});
-						$('#mod_sendPOI').load('index.php?v=d&plugin=myBMW&modal=SendPOI.myBMW&eqLogic_id='+'#id#');
-						jQuery.ajaxSetup({async: true});
-														
-						$('#mod_sendPOI').dialog('open');
-					});
-				</script>
-			</div>
-
-			<div class="col-xs-12" id="column" style="height:25px; width:385px;">
-				<div id="last_update">Dernière connexion avec le véhicule : <span class="Cmd#lastUpdate_id# state"></span></div>
-			</div>
-			
+	<!-- Barre de titre personnalisée : logo, nom, dernière connexion et rafraichissement -->
+	<div class="mybmw-header">
+		<img class="mybmw-logo logo_car#id#" src="" alt="">
+		<div class="mybmw-header__text">
+			<a href="#eqLink#" class="mybmw-header__name">#name_display# <span class="object_name">#object_name#</span></a>
+			<div class="mybmw-header__sub">Dernière connexion : <span class="Cmd#lastUpdate_id#"></span></div>
 		</div>
-		
+		<button type="button" class="mybmw-refresh mybmw-cmd" data-cmd_id="#refresh_id#" title="Rafraichir"><i class="fas fa-sync-alt"></i></button>
 	</div>
-	
+
+	<div class="mybmw-body">
+
+		<!-- Etats : verrouillage, sécurité, portes, fenêtres -->
+		<div class="mybmw-status-grid">
+			<div class="mybmw-card mybmw-status">
+				<span class="mybmw-status__icon"><i class="fas fa-lock"></i></span>
+				<div><div class="mybmw-label">Verrouillage</div><div class="mybmw-status__value Cmd#doorLockState_id#"></div></div>
+			</div>
+			<div class="mybmw-card mybmw-status">
+				<span class="mybmw-status__icon"><i class="fas fa-shield-alt"></i></span>
+				<div><div class="mybmw-label">Sécurité</div><div class="mybmw-status__value securisedMode#id#"></div></div>
+			</div>
+			<div class="mybmw-card mybmw-status all_info_display#id#">
+				<span class="mybmw-status__icon"><img src="plugins/myBMW/core/img/doors_blue.png" alt=""></span>
+				<div><div class="mybmw-label">Portes</div><div class="mybmw-status__value Cmd#allDoorsState_id#"></div></div>
+			</div>
+			<div class="mybmw-card mybmw-status all_info_display#id#">
+				<span class="mybmw-status__icon"><img src="plugins/myBMW/core/img/windows_blue.png" alt=""></span>
+				<div><div class="mybmw-label">Fenêtres</div><div class="mybmw-status__value Cmd#allWindowsState_id#"></div></div>
+			</div>
+		</div>
+
+		<!-- Présence domicile et voyants -->
+		<div class="mybmw-card mybmw-strip">
+			<span class="mybmw-presence presence_chip#id#"><i class="fas fa-house-user"></i><span class="Cmd#distance_id#"></span></span>
+			<span class="mybmw-strip__sep"></span>
+			<span class="mybmw-light icon_oil#id#" title="Huile moteur OK"><span class="mybmw-light__icon mybmw-light__icon--oil"></span></span>
+			<span class="mybmw-light icon_brake#id#" title="Freins OK"><span class="mybmw-light__icon mybmw-light__icon--brake"></span></span>
+			<span class="mybmw-light icon_tire#id#" title="Pression des pneus OK"><span class="mybmw-light__icon mybmw-light__icon--tire"></span></span>
+			<span class="mybmw-light icon_washingfluid#id#" title="Liquide de lave-glace OK"><span class="mybmw-light__icon mybmw-light__icon--washingfluid"></span></span>
+			<span class="mybmw-light icon_vehicle#id#" title="Statut Véhicule OK"><span class="mybmw-light__icon mybmw-light__icon--vehicle"></span></span>
+		</div>
+
+		<!-- Energie : batterie (électrique), carburant (thermique) et kilométrage (même présentation que le panel) -->
+		<div class="mybmw-card mybmw-energy">
+			<div class="mybmw-card__title"><i class="fas fa-tachometer-alt"></i>Énergie</div>
+			<div class="mybmw-energy__body">
+
+				<div class="mybmw-gauge mybmw-gauge--electric electric_engine#id#">
+					<div class="mybmw-ring #chargingLevelHv_history#" data-cmd_id="#chargingLevelHv_id#">
+						<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="mybmw-ring__track" cx="40" cy="40" r="34" pathLength="100"></circle><circle class="mybmw-ring__arc chargingLevel_arc#id#" cx="40" cy="40" r="34" pathLength="100"></circle></svg>
+						<span class="mybmw-ring__value"><span class="Cmd#chargingLevelHv_id#"></span><small>%</small></span>
+					</div>
+					<div class="mybmw-gauge__text">
+						<div class="mybmw-label" title="Km restants (électrique)">Batterie</div>
+						<div class="mybmw-value"><span class="Cmd#beRemainingRangeElectric_id#"></span><small>km</small></div>
+					</div>
+				</div>
+
+				<div class="mybmw-gauge mybmw-gauge--fuel combustion_engine#id#">
+					<div class="mybmw-ring #remaining_fuel_history#" data-cmd_id="#remaining_fuel_id#">
+						<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="mybmw-ring__track" cx="40" cy="40" r="34" pathLength="100"></circle><circle class="mybmw-ring__arc fuelLevel_arc#id#" cx="40" cy="40" r="34" pathLength="100"></circle></svg>
+						<span class="mybmw-ring__value"><span class="Cmd#remaining_fuel_id#"></span><small>#fuel_value_unit#id##</small></span>
+					</div>
+					<div class="mybmw-gauge__text">
+						<div class="mybmw-label" title="Km restants (thermique)">Carburant</div>
+						<div class="mybmw-value"><span class="Cmd#beRemainingRangeFuelKm_id#"></span><small>km</small></div>
+					</div>
+				</div>
+
+				<div class="mybmw-mileage">
+					<div class="mybmw-label"><i class="fas fa-map-signs"></i>Kilométrage</div>
+					<div class="mybmw-value"><span class="Cmd#mileage_id#"></span><small>km</small></div>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- Recharge (électrique / hybride rechargeable) : version compacte du panel -->
+		<div class="mybmw-card mybmw-charge electric_engine#id#">
+			<div class="mybmw-card__title"><i class="fas fa-charging-station"></i>Recharge
+				<span class="mybmw-charge__level"><b><span class="Cmd#chargingLevelHv_id#"></span> %</b><span class="chargingTarget_text#id#"> &rarr; <span class="Cmd#chargingTarget_id#"></span> %</span></span>
+			</div>
+			<div class="mybmw-progress">
+				<div class="mybmw-progress__fill chargingLevel_fill#id#"></div>
+				<div class="mybmw-progress__target chargingTarget_marker#id#"></div>
+			</div>
+			<div class="mybmw-chips">
+				<span class="mybmw-chip charging_chip#id#" title="Recharge"><i class="fas fa-bolt"></i><span class="Cmd#chargingStatus_id#"></span></span>
+				<span class="mybmw-chip connector_chip#id#" title="Prise"><i class="fas fa-plug"></i><span class="Cmd#connectorStatus_id#"></span></span>
+				<span class="mybmw-chip mybmw-chip--right chargingEndTime_chip#id#" title="Fin de charge estimée"><i class="fas fa-flag-checkered"></i><span class="Cmd#chargingEndTime_id#"></span></span>
+			</div>
+		</div>
+
+		<!-- Actions : boutons grisés tant que les commandes ne sont pas disponibles avec la nouvelle API BMW CarData -->
+		<div class="mybmw-card mybmw-actions tile_action#id#">
+			<button type="button" class="mybmw-action mybmw-cmd doorLock_btn#id#" data-cmd_id="#doorLock_id#" title="Verrouiller"><i class="fas fa-lock"></i></button>
+			<button type="button" class="mybmw-action mybmw-cmd doorUnlock_btn#id#" data-cmd_id="#doorUnlock_id#" title="Déverrouiller"><i class="fas fa-lock-open"></i></button>
+			<button type="button" class="mybmw-action mybmw-cmd climate_btn#id#" data-cmd_id="#climateNow_id#" title="Ventiler"><i class="fas fa-fan"></i></button>
+			<button type="button" class="mybmw-action mybmw-cmd stopclimate_btn#id#" data-cmd_id="#stopClimateNow_id#" title="Stop Ventiler"><i class="fas fa-ban"></i></button>
+			<button type="button" class="mybmw-action mybmw-action--electric mybmw-cmd charge_btn#id#" data-cmd_id="#chargeNow_id#" title="Charger"><i class="fas fa-charging-station"></i></button>
+			<button type="button" class="mybmw-action mybmw-action--electric mybmw-cmd stopcharge_btn#id#" data-cmd_id="#stopChargeNow_id#" title="Stop Charger"><i class="fas fa-power-off"></i></button>
+			<button type="button" class="mybmw-action mybmw-cmd lightFlash_btn#id#" data-cmd_id="#lightFlash_id#" title="Appel de phares"><i class="fas fa-lightbulb"></i></button>
+			<button type="button" class="mybmw-action mybmw-cmd hornBlow_btn#id#" data-cmd_id="#hornBlow_id#" title="Klaxonner"><i class="fas fa-volume-up"></i></button>
+			<button type="button" class="mybmw-action vehicleFinder_btn#id#" data-cmd_id="#vehicleFinder_id#" title="Recherche véhicule"><i class="fas fa-map-marked"></i></button>
+			<button type="button" class="mybmw-action sendPOI_btn#id#" data-cmd_id="#sendPOI_id#" title="Envoi POI"><i class="fas fa-map-marker-alt"></i></button>
+		</div>
+
+	</div>
+
 	#divGraphInfo#
-	
+
 	<script>
 
+		var widget#id# = $('.myBMW_widget_flat_#id#');
+
+		// Les commandes d'action ne sont pas encore disponibles avec la nouvelle API BMW CarData : les boutons restent affichés mais grisés (sans clic possible).
+		// Passer cette variable à true quand elles seront de nouveau gérées par myBMW.class.php (fonction execute).
+		var actionsAvailable#id# = false;
+
+
 		//----- Display options (Electric (BEV) / Combustion (ICE/MHEV/CONV) / Hybrid (PHEV))
-		var dashboard_height;
-		
+		// Hauteurs exactes (contenu à hauteurs fixes + 12px de marge en haut et en bas, cf. myBMW_dashboard_style_common.css)
+		var dashboard_height = 506;
+
+		if ( '#vehicle_type#id##' == 'PHEV' )  {
+			widget#id#.addClass('mybmw--hybrid');
+		}
 		if ( '#vehicle_type#id##' == 'BEV' )  {
-			$('.combustion_engine#id#').hide();
-			$('<div class="col-xs-4" id="tile_off" style="height:100px; width:120px;"></div>').insertBefore('.tile_action#id#');
-			$('<div class="col-xs-4" id="tile_off" style="height:100px; width:120px;"></div>').insertBefore('.tile_action#id#');
-			dashboard_height = 637;
+			widget#id#.find('.combustion_engine#id#').hide();
+			dashboard_height = 506;
 		}
 		if ( '#vehicle_type#id##' == 'ICE' || '#vehicle_type#id##' == 'MHEV' || '#vehicle_type#id##' == 'CONV' )  {
-			$('.electric_engine#id#').hide();
-			$('<div class="col-xs-4" id="tile_off" style="height:100px; width:120px;"></div>').insertBefore('.tile_action#id#');
-			dashboard_height = 531;
+			widget#id#.find('.electric_engine#id#').hide();
+			widget#id#.find('.mybmw-action--electric').hide();
+			dashboard_height = 406;
 		}
-		if ( '#isLockSupported#id##' == '0' )  {
-			$('#doorLock_btn#id#').hide();
-		}
-		if ( '#isUnlockSupported#id##' == '0' )  {
-			$('#doorUnlock_btn#id#').hide();
-		}
-		if ( '#isHornSupported#id##' == '0' )  {
-			$('#hornBlow_btn#id#').hide();
-		}
-		if ( '#isLightSupported#id##' == '0' )  {
-			$('#lightFlash_btn#id#').hide();
-		}
-		if ( '#isSendPOISupported#id##' == '0' )  {
-			$('#sendPOI_btn#id#').hide();
-		}
-		if ( '#isVehicleFinderSupported#id##' == '0' )  {
-			$('#vehicleFinder_btn#id#').hide();
-		}
-		if ( '#isChargingSupported#id##' == '0' )  {
-			$('#charge_btn#id#').hide();
-			$('#stopcharge_btn#id#').hide();
-		}
-		if ( '#isClimateSupported#id##' == '0' )  {
-			$('#climate_btn#id#').hide();
-			$('#stopclimate_btn#id#').hide();
+		// Boutons masqués selon les capacités du véhicule (uniquement quand les actions seront disponibles)
+		if ( actionsAvailable#id# == true )  {
+			if ( '#isLockSupported#id##' == '0' )  {
+				widget#id#.find('.doorLock_btn#id#').hide();
+			}
+			if ( '#isUnlockSupported#id##' == '0' )  {
+				widget#id#.find('.doorUnlock_btn#id#').hide();
+			}
+			if ( '#isHornSupported#id##' == '0' )  {
+				widget#id#.find('.hornBlow_btn#id#').hide();
+			}
+			if ( '#isLightSupported#id##' == '0' )  {
+				widget#id#.find('.lightFlash_btn#id#').hide();
+			}
+			if ( '#isSendPOISupported#id##' == '0' )  {
+				widget#id#.find('.sendPOI_btn#id#').hide();
+			}
+			if ( '#isVehicleFinderSupported#id##' == '0' )  {
+				widget#id#.find('.vehicleFinder_btn#id#').hide();
+			}
+			if ( '#isChargingSupported#id##' == '0' )  {
+				widget#id#.find('.charge_btn#id#').hide();
+				widget#id#.find('.stopcharge_btn#id#').hide();
+			}
+			if ( '#isClimateSupported#id##' == '0' )  {
+				widget#id#.find('.climate_btn#id#').hide();
+				widget#id#.find('.stopclimate_btn#id#').hide();
+			}
 		}
 
-		$('.myBMW_widget_flat_#id#').css('min-height', dashboard_height);
-		$('.myBMW_widget_flat_#id#').css('max-height', dashboard_height);
+		widget#id#.css('min-height', dashboard_height);
+		widget#id#.css('max-height', dashboard_height);
 
-    
+
+		//----- Actions
+		if ( actionsAvailable#id# == false )  {
+			widget#id#.find('.mybmw-action').each(function() {
+				$(this).prop('disabled', true).addClass('mybmw-action--soon').attr('title', $(this).attr('title') + ' (bientôt disponible)');
+			});
+		}
+
+		widget#id#.on('click', '.mybmw-cmd', function () {
+			if ( $(this).prop('disabled') )  { return; }
+			jeedom.cmd.execute({id: $(this).data('cmd_id')});
+		});
+
+		widget#id#.on('click', '.vehicleFinder_btn#id#', function () {
+			$('#md_modal').dialog({title: "Recherche Véhicule"});
+			$('#md_modal').load('index.php?v=d&plugin=myBMW&modal=VehicleFinder.myBMW&eqLogic_id='+'#id#').dialog('open');
+		});
+
+		widget#id#.on('click', '.sendPOI_btn#id#', function () {
+			$('body').append('<div class="mod_sendPOI mybmw-modal"/>');
+			$('.mod_sendPOI').dialog({
+					title: "Envoi POI",
+					closeText: '',
+					autoOpen: false,
+					modal: true,
+					height: 240,
+					width: 447
+			});
+			jQuery.ajaxSetup({async: false});
+			$('.mod_sendPOI').load('index.php?v=d&plugin=myBMW&modal=SendPOI.myBMW&eqLogic_id='+'#id#');
+			jQuery.ajaxSetup({async: true});
+
+			$('.mod_sendPOI').dialog('open');
+		});
+
+
 		//----- Theme colors & optional parameters
-		var logo = $('.logo_car#id#')[0];
-		var source = "";
-		if ( '#vehicle_brand#id##' == 'bmw' )  {
-			source = "plugins/myBMW/core/img/logo_bmw_white.png";
+		// Charge (ou remplace) une feuille de style : un seul <link> par fichier, même avec plusieurs widgets / changements de thème
+		function loadCss#id#(key, href) {
+			var link = document.querySelector('link[data-mybmw-css="' + key + '"]');
+			if ( !link )  {
+				link = document.createElement('link');
+				link.rel = 'stylesheet';
+				link.setAttribute('data-mybmw-css', key);
+				document.head.appendChild(link);
+			}
+			if ( link.getAttribute('href') != href )  {
+				link.href = href;
+			}
 		}
-		if ( '#vehicle_brand#id##' == 'mini' )  {
-			source = "plugins/myBMW/core/img/logo_mini_white.png";
-		}
-		logo.src = source;
 
 		function setTheme#id#() {
-			var link = document.createElement('link');
-			link.type = 'text/css';
-			link.rel = 'stylesheet';
-			
+			var logo = widget#id#.find('.logo_car#id#')[0];
+			var source = "";
+			var css = "";
+
 			if ($('body').attr('data-theme').endsWith('Dark')) {
-				link.href = 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_dark.css';
+				css = 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_dark.css';
+				if ( '#vehicle_brand#id##' == 'bmw' )  {
+					source = "plugins/myBMW/core/img/logo_bmw_white.png";
+				}
+				if ( '#vehicle_brand#id##' == 'mini' )  {
+					source = "plugins/myBMW/core/img/logo_mini_white.png";
+				}
 			}
-			else if ($('body').attr('data-theme').endsWith('Light')) {
-				link.href = 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_light.css';
+			else {
+				css = 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_light.css';
+				if ( '#vehicle_brand#id##' == 'bmw' )  {
+					source = "plugins/myBMW/core/img/logo_bmw_black.png";
+				}
+				if ( '#vehicle_brand#id##' == 'mini' )  {
+					source = "plugins/myBMW/core/img/logo_mini_black.png";
+				}
 			}
-			else if ($('body').attr('data-theme').endsWith('Legacy')) {
-				link.href = 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_legacy.css';
-			}
-			document.head.appendChild(link);
+			loadCss#id#('dashboard_common', 'plugins/myBMW/core/template/dashboard/myBMW_dashboard_style_common.css');
+			loadCss#id#('dashboard_theme', css);
+			if ( source != '' )  { logo.src = source; }
+		}
+
+
+		//----- Helpers
+		// Valeur numérique d'une commande (gère la virgule décimale), NaN si non disponible
+		function toNumber#id#(value) {
+			return parseFloat(String(value).replace(',', '.'));
+		}
+
+		// Pourcentage borné entre 0 et 100 (barres)
+		function toPercent#id#(value) {
+			var number = toNumber#id#(value);
+			if ( isNaN(number) )  { return 0; }
+			return Math.max(0, Math.min(100, number));
+		}
+
+		// Etat d'une tuile : texte + couleur portée par la classe (is-ok / is-alert / is-unknown) de la tuile
+		function setStatus#id#(selector, text, level) {
+			var element = widget#id#.find(selector);
+			element.text(text);
+			element.closest('.mybmw-status').removeClass('is-ok is-alert is-unknown').addClass('is-' + level);
 		}
 
 
@@ -238,7 +293,7 @@
 			setTheme#id#();
 			updateDisplayDashboard#id#();
 		}
-		
+
 		if ( $('body')[0].hasAttribute('data-theme') == true )  {
 			setTheme#id#();
 			updateDisplayDashboard#id#();
@@ -246,157 +301,152 @@
 		else  {
 			timedSetTheme#id#(0);
 		}
-		
-		
+
+
 		//----- Dashboard display update
 		function updateDisplayDashboard#id#()  {
-	
+
 			//----- Presence
 			jeedom.cmd.update['#presence_id#'] =function(_options) {
-				if ( _options.display_value == 1 )  {
-					$('.Cmd#presence_id#').empty().append('<i class="fas fa-house-user" style="font-size:1.5em;" title="Présence domicile<br/>Oui"></i>');
-				}
-				if ( _options.display_value == 0 )  {
-					$('.Cmd#presence_id#').empty().append('<i class="fas fa-house-user" style="font-size:1.5em; color:rgb(185,58,62);" title="Présence domicile<br/>Non"></i>');
-				}
+				var home = (_options.display_value == 1);
+				widget#id#.find('.presence_chip#id#').toggleClass('is-home', home).toggleClass('is-away', !home).attr('title', 'Présence domicile<br/>' + (home ? 'Oui' : 'Non'));
 			}
 			jeedom.cmd.update['#presence_id#']({display_value: '#presence#'});
-			
+
 			jeedom.cmd.update['#distance_id#'] =function(_options) {
-				if ( parseFloat(_options.display_value) <= parseFloat('#home_distance#id##' ) )  {
-					if ( parseFloat(_options.display_value) < 1000 ) { $('.Cmd#distance_id#').empty().append('<span>'+ parseFloat(_options.display_value).toFixed(0) +' m</span>'); }
-					else { $('.Cmd#distance_id#').empty().append('<span>'+ (parseFloat(_options.display_value)/1000).toFixed(1) +' km</span>'); }
-				}
-				else { 
-					if ( parseFloat(_options.display_value) < 1000 ) { $('.Cmd#distance_id#').empty().append('<span style="color:rgb(185,58,62) !important;">'+ parseFloat(_options.display_value).toFixed(0) +' m</span>'); }
-					else { $('.Cmd#distance_id#').empty().append('<span style="color:rgb(185,58,62) !important;">'+ (parseFloat(_options.display_value)/1000).toFixed(1) +' km</span>'); }
-				}
+				var distance = parseFloat(_options.display_value);
+				var text = (distance < 1000) ? distance.toFixed(0) + ' m' : (distance/1000).toFixed(1) + ' km';
+				widget#id#.find('.Cmd#distance_id#').text(isNaN(distance) ? '-' : text);
 			}
 			jeedom.cmd.update['#distance_id#']({display_value: '#distance#'});
-			
-			
+
+
 			//----- Lockstate
 			jeedom.cmd.update['#doorLockState_id#'] = function(_options) {
 				if ( _options.display_value == "UNLOCKED" || _options.display_value == "PARTIALLY_LOCKED" )  {
-					$('.Cmd#doorLockState_id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Déverrouillé</span>');
-					$('.securisedMode#id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Non sécurisé</span>');
+					setStatus#id#('.Cmd#doorLockState_id#', 'Déverrouillé', 'alert');
+					setStatus#id#('.securisedMode#id#', 'Non sécurisé', 'alert');
 				}
 				if ( _options.display_value == "LOCKED" || _options.display_value == "SELECTIVE_LOCKED" )  {
-					$('.Cmd#doorLockState_id#').empty().append('<span>Verrouillé</span>');
-					$('.securisedMode#id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Non sécurisé</span>');
+					setStatus#id#('.Cmd#doorLockState_id#', 'Verrouillé', 'ok');
+					setStatus#id#('.securisedMode#id#', 'Non sécurisé', 'alert');
 				}
 				if (  _options.display_value == "SECURED" )  {
-					$('.Cmd#doorLockState_id#').empty().append('<span>Verrouillé</span>');
-					$('.securisedMode#id#').empty().append('<span>Sécurisé</span>');
+					setStatus#id#('.Cmd#doorLockState_id#', 'Verrouillé', 'ok');
+					setStatus#id#('.securisedMode#id#', 'Sécurisé', 'ok');
 				}
-				if ( _options.display_value == "UNKNOWN" || _options.display_value == "not available" )  {
-					$('.Cmd#doorLockState_id#').empty().append('<span> - </span>');
-					$('.securisedMode#id#').empty().append('<span> - </span>');
+				if ( ['UNLOCKED', 'PARTIALLY_LOCKED', 'LOCKED', 'SELECTIVE_LOCKED', 'SECURED'].indexOf(_options.display_value) == -1 )  {		// UNKNOWN, not available ou valeur inattendue
+					setStatus#id#('.Cmd#doorLockState_id#', ' - ', 'unknown');
+					setStatus#id#('.securisedMode#id#', ' - ', 'unknown');
 				}
 			}
-			jeedom.cmd.update['#doorLockState_id#']({display_value:'#doorLockState#'});	
+			jeedom.cmd.update['#doorLockState_id#']({display_value:'#doorLockState#'});
 
-				
+
+			//----- Milage
+			jeedom.cmd.update['#mileage_id#'] = function(_options) {
+				var number = toNumber#id#(_options.display_value);
+				widget#id#.find('.Cmd#mileage_id#').text(isNaN(number) ? _options.display_value : number.toLocaleString('fr-FR'));
+			}
+			jeedom.cmd.update['#mileage_id#']({display_value:'#mileage#'});
+
+
 			//----- Combustion engine
 			jeedom.cmd.update['#beRemainingRangeFuelKm_id#'] = function(_options) {
-				$('.Cmd#beRemainingRangeFuelKm_id#').empty().append('<span>'+_options.display_value+'</span>');
+				widget#id#.find('.Cmd#beRemainingRangeFuelKm_id#').text(_options.display_value);
 			}
 			jeedom.cmd.update['#beRemainingRangeFuelKm_id#']({display_value:'#beRemainingRangeFuelKm#'});
-			
+
 			jeedom.cmd.update['#remaining_fuel_id#'] = function(_options) {
-				$('.Cmd#remaining_fuel_id#').empty().append('<span>'+_options.display_value+'</span>');
+				widget#id#.find('.Cmd#remaining_fuel_id#').text(_options.display_value);
+				// Jauge uniquement si le niveau est en % (en litres, le volume du réservoir n'est pas connu)
+				var percent = ( '#fuel_value_unit#id##' == '%' ) ? toPercent#id#(_options.display_value) : 0;
+				widget#id#.find('.fuelLevel_arc#id#').css('stroke-dasharray', percent + ' 100');
 			}
-			jeedom.cmd.update['#remaining_fuel_id#']({display_value:'#remaining_fuel#'});	
-				
-			
+			jeedom.cmd.update['#remaining_fuel_id#']({display_value:'#remaining_fuel#'});
+
+
 			//----- Electric engine
 			jeedom.cmd.update['#beRemainingRangeElectric_id#'] = function(_options) {
-				$('.Cmd#beRemainingRangeElectric_id#').empty().append('<span>'+_options.display_value+'</span>');
+				widget#id#.find('.Cmd#beRemainingRangeElectric_id#').text(_options.display_value);
 			}
 			jeedom.cmd.update['#beRemainingRangeElectric_id#']({display_value:'#beRemainingRangeElectric#'});
-				
+
 			jeedom.cmd.update['#chargingLevelHv_id#'] = function(_options) {
-				$('.Cmd#chargingLevelHv_id#').empty().append('<span>'+_options.display_value+'</span>');
+				var percent = toPercent#id#(_options.display_value);
+				widget#id#.find('.Cmd#chargingLevelHv_id#').text(_options.display_value);
+				widget#id#.find('.chargingLevel_arc#id#').css('stroke-dasharray', percent + ' 100');
+				widget#id#.find('.chargingLevel_fill#id#').css('width', percent + '%');
 			}
 			jeedom.cmd.update['#chargingLevelHv_id#']({display_value:'#chargingLevelHv#'});
-				
+
 			jeedom.cmd.update['#connectorStatus_id#'] = function(_options) {
-				if ( _options.display_value == "1" )  {			
-					$('.Cmd#connectorStatus_id#').empty().append('<span>Connectée</span>');
-				}
-				if ( _options.display_value == "0" || _options.display_value == "" )  {			
-					$('.Cmd#connectorStatus_id#').empty().append('<span>Deconnectée</span>');
-				}
+				var connected = (_options.display_value == "1");
+				widget#id#.find('.Cmd#connectorStatus_id#').text(connected ? 'Connectée' : 'Déconnectée');
+				widget#id#.find('.connector_chip#id#').toggleClass('is-on', connected);
 			}
 			jeedom.cmd.update['#connectorStatus_id#']({display_value:'#connectorStatus#'});
-					
+
+			var chargingStatusLabels#id# = {
+				CHARGINGERROR: 'Erreur',
+				CHARGINGACTIVE: 'En cours',
+				CHARGINGENDED: 'Complète',
+				INITIALIZATION: 'Initialisation',
+				NOCHARGING: 'Aucune',
+				CHARGINGPAUSED: 'En pause',
+				UNKNOWN: ' - ',
+				INVALID: ' - '
+			};
 			jeedom.cmd.update['#chargingStatus_id#'] = function(_options) {
-				if ( _options.display_value == "CHARGINGERROR" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Erreur</span>');
-				}
-				if ( _options.display_value == "CHARGINGACTIVE" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span>En cours</span>');
-				}
-				if ( _options.display_value == "CHARGINGENDED" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span>Complète</span>');
-				}
-				if ( _options.display_value == "INITIALIZATION" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span>Initialisation</span>');
-				}
-				if ( _options.display_value == "NOCHARGING" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span>Aucune</span>');
-				}
-				if ( _options.display_value == "CHARGINGPAUSED" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span>En pause</span>');
-				}
-				if ( _options.display_value == "UNKNOWN" || _options.display_value == "INVALID" )  {	
-					$('.Cmd#chargingStatus_id#').empty().append('<span> - </span>');
-				}
+				var label = chargingStatusLabels#id#[_options.display_value] || ' - ';
+				widget#id#.find('.Cmd#chargingStatus_id#').text(label);
+				widget#id#.find('.charging_chip#id#')
+					.toggleClass('is-on', _options.display_value == "CHARGINGACTIVE" || _options.display_value == "CHARGINGENDED")
+					.toggleClass('is-alert', _options.display_value == "CHARGINGERROR");
 			}
 			jeedom.cmd.update['#chargingStatus_id#']({display_value:'#chargingStatus#'});
-			
+
 			jeedom.cmd.update['#chargingTarget_id#'] = function(_options) {
-				$('.Cmd#chargingTarget_id#').empty().append('<span>Recharge terminée</br>('+_options.display_value+'%) à </span>');
+				var target = toNumber#id#(_options.display_value);
+				widget#id#.find('.Cmd#chargingTarget_id#').text(_options.display_value);
+				widget#id#.find('.chargingTarget_text#id#, .chargingTarget_marker#id#').toggle(!isNaN(target));
+				widget#id#.find('.chargingTarget_marker#id#').css('left', toPercent#id#(target) + '%');
 			}
 			jeedom.cmd.update['#chargingTarget_id#']({display_value:'#chargingTarget#'});
-			
+
 			jeedom.cmd.update['#chargingEndTime_id#'] = function(_options) {
-				if ( _options.display_value != "not available" )  {
-					$('.Cmd#chargingEndTime_id#').empty().append('<span>'+_options.display_value+'</span>');
-				}
-				else  {
-					$('.Cmd#chargingTarget_id#').empty().append('<span></span>');
-					$('.Cmd#chargingEndTime_id#').empty().append('<span></span>');		
-				}
+				var available = ( _options.display_value != "not available" && _options.display_value != "" );
+				widget#id#.find('.Cmd#chargingEndTime_id#').text(available ? _options.display_value : '');
+				widget#id#.find('.chargingEndTime_chip#id#').toggle(available);
 			}
 			jeedom.cmd.update['#chargingEndTime_id#']({display_value:'#chargingEndTime#'});
-			
-			
+
+
 			//----- Doors
 			jeedom.cmd.update['#allDoorsState_id#'] = function(_options) {
 				if ( _options.display_value == "OPEN" )  {
-					$('.Cmd#allDoorsState_id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Ouvert</span>');
+					setStatus#id#('.Cmd#allDoorsState_id#', 'Ouvert', 'alert');
 				}
 				if ( _options.display_value == "CLOSED" )  {
-					$('.Cmd#allDoorsState_id#').empty().append('<span>Fermé</span>');
+					setStatus#id#('.Cmd#allDoorsState_id#', 'Fermé', 'ok');
 				}
-				if ( _options.display_value == "UNKNOWN" || _options.display_value == "not available" )  {
-					$('.Cmd#allDoorsState_id#').empty().append('<span> - </span>');
+				if ( _options.display_value != "OPEN" && _options.display_value != "CLOSED" )  {		// UNKNOWN, not available ou valeur inattendue
+					setStatus#id#('.Cmd#allDoorsState_id#', ' - ', 'unknown');
 				}
 			}
 			jeedom.cmd.update['#allDoorsState_id#']({display_value:'#allDoorsState#'});
-			
+
 
 			//----- Windows
 			jeedom.cmd.update['#allWindowsState_id#'] = function(_options) {
 				if ( _options.display_value == "OPEN" )  {
-					$('.Cmd#allWindowsState_id#').empty().append('<span style="color:rgb(185,58,62) !important; font-weight:bold !important">Ouvert</span>');
+					setStatus#id#('.Cmd#allWindowsState_id#', 'Ouvert', 'alert');
 				}
 				if ( _options.display_value == "CLOSED" )  {
-					$('.Cmd#allWindowsState_id#').empty().append('<span>Fermé</span>');
+					setStatus#id#('.Cmd#allWindowsState_id#', 'Fermé', 'ok');
 				}
-				if ( _options.display_value == "UNKNOWN" || _options.display_value == "not available" )  {
-					$('.Cmd#allWindowsState_id#').empty().append('<span> - </span>');
+				if ( _options.display_value != "OPEN" && _options.display_value != "CLOSED" )  {		// UNKNOWN, not available ou valeur inattendue
+					setStatus#id#('.Cmd#allWindowsState_id#', ' - ', 'unknown');
 				}
 			}
 			jeedom.cmd.update['#allWindowsState_id#']({display_value:'#allWindowsState#'});
@@ -404,6 +454,7 @@
 
 			//----- Messages Check Control -> voyants
 			var ccIcons#id# = { oil: 'Huile moteur', brake: 'Freins', tire: 'Pression des pneus', washingfluid: 'Liquide de lave-glace', vehicle: 'Statut Véhicule' };
+			var ccLevels#id# = { grey: '', orange: 'is-warning', red: 'is-alert' };
 			jeedom.cmd.update['#vehicleMessages_id#'] = function(_options) {
 				var messages = {};
 				try { messages = JSON.parse(_options.display_value) || {}; } catch (e) { messages = {}; }
@@ -416,19 +467,21 @@
 					var txt = [];
 					jQuery.each(cc, function(k, m) { if (m.icon == icon) { txt.push(m.description); } });
 					var title = label + (txt.length ? ' :<br/>' + txt.join('<br/>') : ' OK');
-					$('.icon_'+icon+'#id#').empty().append('<img src="plugins/myBMW/core/img/'+icon+'_'+level+'.png" height="40" title="'+title+'"/>');
+					var light = widget#id#.find('.icon_'+icon+'#id#');
+					light.removeClass('is-warning is-alert').addClass(ccLevels#id#[level] || '').attr('title', title);
+					// couleur du picto gérée en CSS selon la classe is-warning / is-alert (image grise utilisée comme forme)
 				});
 			}
 			jeedom.cmd.update['#vehicleMessages_id#']({display_value:'#vehicleMessages#'});
-			
-			
+
+
 			//----- Last update
 			jeedom.cmd.update['#lastUpdate_id#'] = function(_options) {
-				if ( _options.display_value == "not available")  { $('.Cmd#lastUpdate_id#').empty().append('<span>'+"inconnue"+'</span>'); }
-				else { $('.Cmd#lastUpdate_id#').empty().append('<span>'+_options.display_value+'</span>'); }
+				if ( _options.display_value == "not available")  { widget#id#.find('.Cmd#lastUpdate_id#').text("inconnue"); }
+				else { widget#id#.find('.Cmd#lastUpdate_id#').text(_options.display_value); }
 			}
 			jeedom.cmd.update['#lastUpdate_id#']({display_value:'#lastUpdate#'});
-		}	
+		}
 
 	</script>
 

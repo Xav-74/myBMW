@@ -1,209 +1,62 @@
-.myBMW_panel_flat {
-	background-color: rgb(var(--bg-color)) !important;
-	margin : 10px 0px 0px 0px !important;
-	box-shadow: none !important;
-}
+/*
+ * myBMW - Panel : Thème sombre (core2019_Dark)
+ * Uniquement les couleurs : la mise en page est dans myBMW_panel_style_common.css
+ */
 
-.myBMW_panel_flat .container-fluid {
-	margin : 5px 5px 5px 20px !important;
-	padding : 0px 0px 0px 0px !important;
-}
+.myBMW_panel_flat,
+.mybmw-panel-page,
+#div_pageContainer {
 
-.myBMW_panel_flat #titre {
-	font-size : 14px;
-	text-align:center;
-    color : #FFFFFF !important;
-}
+	/* Fond */
+	--mybmw-page-color: #0d0f13;
+	--mybmw-page: radial-gradient(1200px 600px at 20% -10%, #17202f 0%, #0d0f13 55%);
 
-.myBMW_panel_flat #refresh {
-    color : #FFFFFF !important;
-}
+	/* Textes */
+	--mybmw-text: #eef1f6;
+	--mybmw-muted: #8a93a3;
+	--mybmw-dim: #5d6575;
 
-.myBMW_panel_flat #logo {
-	height: 1.5em;
-}
+	/* Surfaces */
+	--mybmw-card: linear-gradient(180deg, #1a1f29, #151920);
+	--mybmw-border: rgba(255, 255, 255, 0.07);
+	--mybmw-inset: #10131a;
+	--mybmw-overlay: rgba(13, 15, 19, 0.65);
+	--mybmw-shadow: none;
 
-.myBMW_panel_flat #column {
-    margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-}
+	/* Photo du véhicule (dégradé ovale) */
+	--mybmw-hero: radial-gradient(ellipse 80% 70% at 50% 55%, #262b33 0%, #1d2129 50%, #15181e 100%);
+	--mybmw-hero-glow: rgba(140, 165, 205, 0.20);
 
-.myBMW_panel_flat #tile {
-    margin : 3px 3px 3px 3px !important;
-	padding : 0px 0px 0px 0px !important;
-	background-color : rgb(var(--bg-color)) !important;
-	filter : contrast(95%);
-	border : solid;
-	border-width: 2px;
-	border-radius: 10px;
-	border-color: rgb(30,30,30);
-}
+	/* Jauges, barres et graphiques */
+	--mybmw-track: #262b34;
+	--mybmw-grid: rgba(255, 255, 255, 0.08);
 
-.myBMW_panel_flat #tile_off {
-    margin : 3px 3px 3px 3px !important;
-	padding : 0px 0px 0px 0px !important;
-	background-color : rgb(var(--bg-color)) !important;
-	filter : contrast(95%);
-	border : solid;
-	border-width: 2px;
-	border-radius: 10px;
-	border-color: rgb(30,30,30);
-	background: repeating-linear-gradient(135deg, transparent, transparent 0px, rgb(30,30,30) 5px, rgb(var(--bg-color)) 10px);
-}
+	/* Icônes des tuiles, bouton Actualiser (bleu myBMW) */
+	--mybmw-icon: #3a5a7a;
+	--mybmw-icon-bg: rgba(58, 90, 122, 0.28);
 
-.myBMW_panel_flat #picture {
-	display: table-cell;
-	vertical-align : middle;
-	color : #FFFFFF !important;
-}
+	/* Accent (jauges, badges) */
+	--mybmw-accent: #4f7ba6;
+	--mybmw-accent-text: #8fb0d3;
+	--mybmw-accent-bg: rgba(58, 90, 122, 0.30);
 
-.myBMW_panel_flat #location {
-	padding: 20px 0px 0px 0px !important;
-}
+	/* Voyants (huile, freins, pneus, lave-glace, véhicule) : couleurs d'origine des images */
+	--mybmw-light-ok: #acacac;
+	--mybmw-light-warn: #c37d28;
+	--mybmw-light-alert: #b93a3e;
 
-.myBMW_panel_flat #distance {
-	font-size: 10px;
-	color : #FFFFFF;
-	font-weight: bold;
-}
+	/* États */
+	--mybmw-ok: #34d399;
+	--mybmw-ok-bg: rgba(52, 211, 153, 0.12);
+	--mybmw-warn: #fbbf24;
+	--mybmw-warn-bg: rgba(251, 191, 36, 0.13);
+	--mybmw-alert: #f87171;
+	--mybmw-alert-bg: rgba(248, 113, 113, 0.13);
 
-.myBMW_panel_flat .myMap {
-	width: 400px;
-	height: 240px;
-	border: 0px;
-	filter: grayscale(100%) invert(90%);
-}
+	/* Électrique (batterie, recharge) */
+	--mybmw-electric: #2dd4bf;
+	--mybmw-electric-bg: rgba(45, 212, 191, 0.12);
 
-.myBMW_panel_flat #titre_tile {
-	font-size : 14px;
-	color : var(--txt-color) !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 15px 0px 0px 0px !important;
-}
-
-.myBMW_panel_flat #icon_tile {
-	margin : 0px 0px 0px 0px !important;
-	padding : 12px 0px 0px 0px !important;
-	color: rgb(80,120,170) !important;
-}
-
-.myBMW_panel_flat #value_tile {
-	font-size : 22px;
-	color : #FFFFFF !important;
-	text-align: center;
-	margin : 0px 0px 0px 0px !important;
-	padding : 5px 0px 0px 0px !important;
-}
-
-.myBMW_panel_flat #value_tile_2 {
-	font-size : 11px;
-	color : #FFFFFF !important;
-	margin : -5px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-}
-
-.myBMW_panel_flat #titre_tile_2 {
-	font-size : 22px;
-	color : #FFFFFF !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 6px 0px 0px 15px !important;
-	text-align : left; 
-}
-
-.myBMW_panel_flat #titre_doors {
-	font-size : 20px;
-	color : var(--txt-color) !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 11px 0px 0px 0px !important;
-	text-align : left; 
-}
-
-.myBMW_panel_flat #row_doors {
-    margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-}
-
-.myBMW_panel_flat #icon_doors {
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 0px !important;
-	text-align : right;
-}
-
-.myBMW_panel_flat #text_doors {
-	font-size : 14px;
-	color : var(--txt-color) !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 5px 0px 0px !important;
-	text-align : right; 
-}
-
-.myBMW_panel_flat #value_doors {
-	font-size : 14px;
-	color : #FFFFFF !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 10px !important;
-	text-align : left; 
-}
-
-.myBMW_panel_flat .btn {
-	margin: 10px 0px 0px 0px !important;
-	width: 35px !important;
-	height: 35px !important;
-	max-width: 35px !important;
-	max-height: 35px !important;
-	filter : contrast(135%);
-}
-
-.myBMW_panel_flat #liste_msg {
-	width: 440px;
-	height: 340px;
-	overflow: auto;
-}
-
-.myBMW_panel_flat .list-group-item {
-	background-color: transparent !important;
-	margin-bottom: 10px;
-	padding: 0px 0px 10px 0px;
-	border-bottom : solid;
-	border-bottom-width: 2px;
-	border-bottom-color: rgb(30,30,30);
-}
-
-.myBMW_panel_flat #last_update {
-	font-size : 12px;
-	text-align:center;
-    color : #FFFFFF !important;
-	margin : 10px 0px 5px 0px !important;
-}
-
-.myBMW_panel_flat #titre_graph {
-	font-size : 22px;
-	color : #FFFFFF !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 20px !important;
-	text-align : left; 
-}
-
-.myBMW_panel_flat #soustitre_graph {
-	font-size : 14px;
-	color : var(--txt-color) !important;
-	margin : 0px 0px 0px 0px !important;
-	padding : 0px 0px 0px 20px !important;
-	text-align : left; 
-}
-
-.myBMW_panel_flat #table_sessions {
-	margin : 15px 0px 0px 0px !important;
-	width: 665px;
-	height: 325px;
-	overflow: auto;
-}
-
-.highcharts-root {
-	font-family: Roboto !important;
-}
-
-.highcharts-title {
-	font-size: 22px !important;
-	fill : #FFFFFF !important;
+	/* Carte Google Maps */
+	--mybmw-map-filter: grayscale(100%) invert(90%);
 }

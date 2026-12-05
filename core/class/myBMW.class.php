@@ -518,7 +518,6 @@ class myBMW extends eqLogic {
 		$replace['#vehicle_type'.$this->getId().'#'] = $this->getConfiguration('vehicle_type');
 		$replace['#home_distance'.$this->getId().'#'] = $this->getConfiguration('home_distance');
 		$replace['#panel_doors_windows_display'.$this->getId().'#'] = $this->getConfiguration('panel_doors_windows_display');
-		$replace['#panel_color_icon_closed'.$this->getId().'#'] = $this->getConfiguration('panel_color_icon_closed');
 		$replace['#fuel_value_unit'.$this->getId().'#'] = $this->getConfiguration('fuel_value_unit');
 		$replace['#isLockSupported'.$this->getId().'#'] = $this->getConfiguration('isLockSupported');
 		$replace['#isUnlockSupported'.$this->getId().'#'] = $this->getConfiguration('isUnlockSupported');
