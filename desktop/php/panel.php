@@ -45,13 +45,15 @@ if ($activeId == '' && count($vehicles) > 0) {
 
 	<!-- Panel du véhicule sélectionné -->
 	<div class="col-lg-10 col-md-9 col-sm-8 mybmw-panel-page__content" id="div_display_eqLogic">
-		<?php
-		foreach ($vehicles as $myBMW) {
-			if ($myBMW->getId() == $activeId) {
-				echo $myBMW->toHtml('panel');
+		<div class="mybmw-panel-page__scroll">
+			<?php
+			foreach ($vehicles as $myBMW) {
+				if ($myBMW->getId() == $activeId) {
+					echo $myBMW->toHtml('panel');
+				}
 			}
-		}
-		?>
+			?>
+		</div>
 	</div>
 
 </div>

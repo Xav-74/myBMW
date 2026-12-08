@@ -537,7 +537,7 @@ class myBMW extends eqLogic {
 			$replace['#' . $cmd->getLogicalId() . '#'] = $cmd->execCmd();
 			$replace['#' . $cmd->getLogicalId() . '_visible#'] = $cmd->getIsVisible();
 			$replace['#' . $cmd->getLogicalId() . '_collect#'] = $cmd->getCollectDate();
-			if ($cmd->getIsHistorized() == 1) { $replace['#' . $cmd->getLogicalId() . '_history#'] = 'history cursor'; }
+			$replace['#' . $cmd->getLogicalId() . '_history#'] = ($cmd->getIsHistorized() == 1) ? 'history cursor' : '';	// clic = historique Jeedom
 		}
 
 		// Traitement des commandes actions
@@ -566,6 +566,10 @@ class myBMW extends eqLogic {
 			$template = 'myBMW_dashboard_flatdesign';
 		}
 		$replace['#template#'] = $template;
+
+		// Version des feuilles de style (date de la plus récente) : ajoutée à leur URL pour que les navigateurs (iOS notamment) ne gardent pas une ancienne version en cache
+		$cssFiles = glob(__DIR__ . '/../template/dashboard/*.css');
+		$replace['#css_version#'] = $cssFiles ? max(array_map('filemtime', $cssFiles)) : 0;
 
 		return $this->postToHtml($_version, template_replace($replace, getTemplate('core', $version, $template, 'myBMW')));
 	}

@@ -70,7 +70,7 @@
 					</div>
 				</div>
 
-				<div class="mybmw-mileage">
+				<div class="mybmw-mileage #mileage_history#" data-cmd_id="#mileage_id#">
 					<div class="mybmw-label"><i class="fas fa-map-signs"></i>Kilométrage</div>
 					<div class="mybmw-value"><span class="Cmd#mileage_id#"></span><small>km</small></div>
 				</div>
@@ -209,6 +209,7 @@
 		//----- Theme colors & optional parameters
 		// Charge (ou remplace) une feuille de style : un seul <link> par fichier, même avec plusieurs widgets / changements de thème
 		function loadCss#id#(key, href) {
+			href += '?v=#css_version#';		// version des CSS (cf. toHtml) : évite une ancienne feuille en cache après une mise à jour
 			var link = document.querySelector('link[data-mybmw-css="' + key + '"]');
 			if ( !link )  {
 				link = document.createElement('link');

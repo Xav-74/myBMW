@@ -1041,3 +1041,27 @@
 .mybmw-panel-page__content {
 	padding-left: 6px !important;
 }
+
+/* Le panel a une largeur fixe : défilement horizontal si l'écran est plus étroit (mobile, tablette) */
+.mybmw-panel-page__scroll {
+	padding-bottom: 8px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mybmw-icon) transparent;
+}
+
+.mybmw-panel-page__scroll::-webkit-scrollbar {
+	height: 8px;
+}
+
+.mybmw-panel-page__scroll::-webkit-scrollbar-thumb {
+	background: var(--mybmw-icon);
+	border-radius: 4px;
+}
+
+.mybmw-panel-page__scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+

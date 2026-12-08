@@ -38,7 +38,7 @@
 				<div class="mybmw-energy__body">
 
 					<div class="mybmw-gauge mybmw-gauge--electric electric_engine#id#">
-						<div class="mybmw-ring #chargingLevelHv_history#" data-cmd_id="#chargingLevelHv_id#">
+						<div class="mybmw-ring">
 							<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="mybmw-ring__track" cx="40" cy="40" r="34" pathLength="100"></circle><circle class="mybmw-ring__arc chargingLevel_arc#id#" cx="40" cy="40" r="34" pathLength="100"></circle></svg>
 							<span class="mybmw-ring__value"><span class="Cmd#chargingLevelHv_id#"></span><small>%</small></span>
 						</div>
@@ -49,7 +49,7 @@
 					</div>
 
 					<div class="mybmw-gauge mybmw-gauge--fuel combustion_engine#id#">
-						<div class="mybmw-ring #remaining_fuel_history#" data-cmd_id="#remaining_fuel_id#">
+						<div class="mybmw-ring">
 							<svg viewBox="0 0 80 80" aria-hidden="true"><circle class="mybmw-ring__track" cx="40" cy="40" r="34" pathLength="100"></circle><circle class="mybmw-ring__arc fuelLevel_arc#id#" cx="40" cy="40" r="34" pathLength="100"></circle></svg>
 							<span class="mybmw-ring__value"><span class="Cmd#remaining_fuel_id#"></span><small>#fuel_value_unit#id##</small></span>
 						</div>
@@ -346,6 +346,7 @@
 
 	// Charge (ou remplace) une feuille de style : un seul <link> par fichier, même si plusieurs panels / changements de thème
 	function loadCss#id#(key, href) {
+		href += '?v=#css_version#';		// version des CSS (cf. toHtml) : évite une ancienne feuille en cache après une mise à jour
 		var link = document.querySelector('link[data-mybmw-css="' + key + '"]');
 		if ( !link )  {
 			link = document.createElement('link');
