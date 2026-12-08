@@ -881,14 +881,20 @@ class myBMW extends eqLogic {
     {
         $ccKey  = 'vehicle.status.checkControlMessages';
         $cbsKey = 'vehicle.status.conditionBasedServices';
-        $hasCc  = array_key_exists($ccKey, $data);
-        $hasCbs = array_key_exists($cbsKey, $data);
-        if (!$hasCc && !$hasCbs) { return null; }                // conteneur sans ces clés : on garde l'ancienne valeur
+        // Clé absente, ou présente sans horodatage ni valeur (cas courant en REST quand la voiture ne remonte rien) = aucune information
+        $hasInfo = function ($key) use ($data) {
+            if (!array_key_exists($key, $data)) { return false; }
+            $d = $data[$key];
+            return !(is_array($d) && empty($d['timestamp']) && !isset($d['value']));
+        };
+        $hasCc  = $hasInfo($ccKey);
+        $hasCbs = $hasInfo($cbsKey);
+        if (!$hasCc && !$hasCbs) { return null; }                // aucune information exploitable : on garde l'ancienne valeur
 
         $old = json_decode((string) $this->tdLastValue('vehicleMessages'), true);
         if (!is_array($old)) { $old = array(); }
 
-        // Check Control : null = plus aucun message (BMW vide la liste)
+        // Check Control : liste vide ou null horodaté = plus aucun message (BMW vide la liste)
         if ($hasCc) {
             $cc = $this->tdCheckControl(isset($data[$ccKey]['value']) ? $data[$ccKey]['value'] : null);
         } else {
