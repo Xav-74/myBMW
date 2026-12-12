@@ -1080,6 +1080,24 @@
     "Streamable": "true"
   },
   {
+    "CarData Element": "Check control messages",
+    "Description": "The value indicates the last relevant Check Control messages that were displayed in the vehicle and transferred to BMW. Check control monitors functions in the vehicle and notifies the user when there is a fault in the monitored system. A check control message is displayed as a combination of indicator lights or warning lights and text messages on the dashboard, and on the head-up display, if applicable. Note: Not all Check Control messages that are displayed in the vehicle are transferred to BMW.",
+    "Technical descriptor": "vehicle.status.checkControlMessages",
+    "Data type": "-",
+    "Typical value range": "-",
+    "Unit": "-",
+    "Streamable": "false"
+  },
+  {
+    "CarData Element": "Condition Based Service",
+    "Description": "Sensors and special algorithms take into account the operating conditions of the vehicle. CBS uses this to determine the required service. The system hereby adapts the scope of the service to the individual usage profile.",
+    "Technical descriptor": "vehicle.status.conditionBasedServices",
+    "Data type": "-",
+    "Typical value range": "-",
+    "Unit": "-",
+    "Streamable": "false"
+  },
+  {
     "CarData Element": "Last sent remaining range",
     "Description": "Last sent remaining range electric + fuel sent by the vehicle. Range from vehicle Kombi (Queried for PHEV and CE vehicles). Delivers e-range + ce range for PHEV. Ce Range for CE vehicles. Likely 0 for BEV vehicles. This value should only be used for combustion cars. Electric cars should read Vehicle.Drivetrain.ElectricEngine.KombiRemainingElectricRange.",
     "Technical descriptor": "vehicle.drivetrain.lastRemainingRange",

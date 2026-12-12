@@ -248,14 +248,6 @@ $eqLogics = eqLogic::byType($plugin->getId());
 											<option value="icon">Icône</option>
 										</select>
 									</div>
-									<label class="col-sm-6 control-label help" data-help="{{Si l'option précédente est réglée sur Icône, vous pouvez choisir la couleur souhaitée}}">{{Couleur des icônes portes / fenêtres}}</label>
-									<div class="col-sm-6">
-										<select id="sel_panel_color" class="eqLogicAttr form-control" style="margin-bottom: 3px;" data-l1key="configuration" data-l2key="panel_color_icon_closed">
-											<option value="" disabled selected hidden>{{Choisir dans la liste}}</option>
-											<option value="default">Noir & blanc</option>
-											<option value="green">Vert</option>
-										</select>
-									</div>
 								</div>
 								
 								</br>
@@ -384,15 +376,10 @@ $eqLogics = eqLogic::byType($plugin->getId());
 			<script>
 			
 			setDisplayGPS();
-			setDisplayPanel();
 			setDisplayCharge();
 			
 			$('#sel_option_localisation').on("change",function (){
 				setDisplayGPS();
-			});
-
-			$('#sel_panel_icon').on("change",function (){
-				setDisplayPanel();
 			});
 
 			$('#vehicle_type').on("change",function (){
@@ -425,16 +412,6 @@ $eqLogics = eqLogic::byType($plugin->getId());
 					$('#input_home_lat').attr('readonly', true);
 					$('#input_home_long').attr('readonly', true);
 					$('#home_distance').css('margin', '1px 0px');
-				}
-			}
-
-			function setDisplayPanel() {
-				if ( $('.eqLogicAttr[data-l2key=panel_doors_windows_display]').value() == "text") {
-					$('#sel_panel_color option[value=""]').prop('selected', true);
-					$('#sel_panel_color').attr('disabled', true);
-				}
-				if ( $('.eqLogicAttr[data-l2key=panel_doors_windows_display]').value() == "icon") {
-					$('#sel_panel_color').attr('disabled', false);
 				}
 			}
 

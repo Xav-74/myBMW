@@ -40,3 +40,4 @@ $('#bt_displayObject').on('click', function () {
     $(this).attr('data-display', 1);
   }
 });
+

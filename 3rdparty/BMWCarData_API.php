@@ -343,19 +343,60 @@ class BMWCarData_API
     }
 
 
+    /* Descripteurs du catalogue embarqué (data/TelematicsDataCatalogue.json) */
+    private function _catalogueDescriptors()
+    {
+        $telematicsData = json_decode(file_get_contents(dirname(__FILE__).'/../data/TelematicsDataCatalogue.json'), true);
+        return array_values(array_filter(array_map(function($item) {
+            if (isset($item['Technical descriptor'])) {
+                return str_replace("\u{200B}", "", $item['Technical descriptor']);
+            }
+            return null;
+        }, is_array($telematicsData) ? $telematicsData : array())));
+    }
+
+
+    /* Empreinte du catalogue, inscrite dans le champ purpose du conteneur :
+       un conteneur créé avec un autre catalogue est périmé et doit être recréé */
+    private function _catalogueTag()
+    {
+        $descriptors = $this->_catalogueDescriptors();
+        sort($descriptors);
+        return '[cat:'.substr(md5(implode(',', $descriptors)), 0, 8).']';
+    }
+
+
+    /* Le conteneur enregistré correspond-il au catalogue actuel ? (aucune requête) */
+    public function isContainerUpToDate()
+    {
+        $file = dirname(__FILE__).'/../data/container_'.$this->vin.'.json';
+        if (!file_exists($file)) { return false; }
+        $container = json_decode(file_get_contents($file), true);
+        return isset($container['containerId'], $container['purpose'])
+            && strpos($container['purpose'], $this->_catalogueTag()) !== false;
+    }
+
+
     public function getContainer()
     {
         $result = $this->listContainer();
         log::add('myBMW', 'debug', '| Result listContainer() : '. $result->body);
-		
+
         $data = json_decode($result->body, true);
-        
+        $tag  = $this->_catalogueTag();
+
         $found = false;
         if (isset($data['containers']) && is_array($data['containers'])) {
             foreach ($data['containers'] as $container) {
                 if ( isset($container['name']) && strpos($container['name'],'Jeedom BMW Telematic Data for '.$this->vin) !== false &&  $container['state'] === 'ACTIVE') {
-                    $found = true;
                     $this->containerId = $container['containerId'];
+                    if ( !isset($container['purpose']) || strpos($container['purpose'], $tag) === false ) {
+                        // Créé avec un autre catalogue : on le supprime, il sera recréé
+                        $deleted = $this->deleteContainer();
+                        log::add('myBMW', 'debug', '| Outdated container '.$container['containerId'].' deleted : ['.$deleted->httpCode.']');
+                        continue;
+                    }
+                    $found = true;
                     $foundContainer = $this->detailsContainer();
                     break;
                 }
@@ -363,7 +404,7 @@ class BMWCarData_API
         }
         if ($found)
         {
-            $this->_saveContainer($foundContainer->body);
+            if ($foundContainer->httpCode === '200 - OK') { $this->_saveContainer($foundContainer->body); }
             return $foundContainer;
         }
         else
@@ -391,13 +432,7 @@ class BMWCarData_API
         $this->_checkAuth();
         
         $date = date('Y-m-d\TH:i:s\Z');
-        $telematicsData = json_decode(file_get_contents(dirname(__FILE__).'/../data/TelematicsDataCatalogue.json'), true);
-        $technicalDescriptors = array_values(array_filter(array_map(function($item) {
-            if (isset($item['Technical descriptor'])) {
-                return str_replace("\u{200B}", "", $item['Technical descriptor']);
-            }
-            return null;
-        }, $telematicsData)));
+        $technicalDescriptors = $this->_catalogueDescriptors();
         //log::add('myBMW', 'debug', '| technicalDescriptors : '. var_export($technicalDescriptors, true));
         
         $url = $this::CARDATA_API_URL.'/customers/containers';
@@ -406,14 +441,22 @@ class BMWCarData_API
 		$headers[] = 'Accept: application/json';
         $data = [
             'name' => 'Jeedom BMW Telematic Data for '.$this->vin.' '.$date,
-            'purpose' => 'Container for BMW telematic data endpoints used by Jeedom',
+            'purpose' => 'Container for BMW telematic data endpoints used by Jeedom '.$this->_catalogueTag(),
             'technicalDescriptors' => $technicalDescriptors,
         ];
         log::add('myBMW', 'debug', '| Url : '. $url);
         log::add('myBMW', 'debug', '| Headers : '. json_encode($headers,JSON_UNESCAPED_SLASHES));
         log::add('myBMW', 'debug', '| Data : '. json_encode($data,JSON_UNESCAPED_SLASHES));
 		$result = $this->_request($url, 'POST', $data, $headers);
-        $this->_saveContainer($result->body);
+        // On n'enregistre qu'un conteneur réellement créé, jamais une réponse d'erreur
+        if (in_array($result->httpCode, array('200 - OK', '201 - CREATED'), true)) {
+            $created = json_decode($result->body, true);
+            if (is_array($created) && isset($created['containerId'])) {
+                if (!isset($created['purpose'])) { $created['purpose'] = $data['purpose']; }   // nécessaire à isContainerUpToDate()
+                $this->_saveContainer(json_encode($created, JSON_UNESCAPED_SLASHES));
+                $this->containerId = $created['containerId'];
+            }
+        }
         return $result;
     }
 
