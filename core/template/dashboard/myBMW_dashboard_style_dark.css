@@ -32,9 +32,9 @@
 	--mybmw-accent-text: #8fb0d3;
 	--mybmw-accent-bg: rgba(58, 90, 122, 0.30);
 
-	/* Voyants (huile, freins, pneus, lave-glace, véhicule) : couleurs d'origine des images */
+	/* Voyants (huile, freins, pneus, lave-glace, véhicule) : gris, jaune et rouge */
 	--mybmw-light-ok: #acacac;
-	--mybmw-light-warn: #c37d28;
+	--mybmw-light-warn: #fbbf24;		/* même jaune que les autres avertissements */
 	--mybmw-light-alert: #b93a3e;
 
 	/* États */

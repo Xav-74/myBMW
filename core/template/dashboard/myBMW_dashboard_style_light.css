@@ -32,16 +32,16 @@
 	--mybmw-accent-text: #3a5a7a;
 	--mybmw-accent-bg: rgba(58, 90, 122, 0.16);
 
-	/* Voyants (huile, freins, pneus, lave-glace, véhicule) : couleurs d'origine des images */
+	/* Voyants (huile, freins, pneus, lave-glace, véhicule) : gris, jaune et rouge */
 	--mybmw-light-ok: #acacac;
-	--mybmw-light-warn: #c37d28;
+	--mybmw-light-warn: #fbbf24;		/* même jaune que les autres avertissements */
 	--mybmw-light-alert: #b93a3e;
 
 	/* États */
 	--mybmw-ok: #059669;
 	--mybmw-ok-bg: rgba(5, 150, 105, 0.10);
-	--mybmw-warn: #d97706;
-	--mybmw-warn-bg: rgba(217, 119, 6, 0.12);
+	--mybmw-warn: #fbbf24;		/* même jaune qu'en thème sombre */
+	--mybmw-warn-bg: rgba(251, 191, 36, 0.18);
 	--mybmw-alert: #dc2626;
 	--mybmw-alert-bg: rgba(220, 38, 38, 0.10);
 

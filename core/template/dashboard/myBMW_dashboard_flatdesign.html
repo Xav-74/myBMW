@@ -1,4 +1,4 @@
-<div class="eqLogic-widget eqLogic noResize myBMW myBMW_widget_flat myBMW_widget_flat_#id#" style="min-width:385px !important; max-width:385px !important; min-height:506px; max-height:506px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
+<div class="eqLogic-widget eqLogic noResize myBMW myBMW_widget_flat myBMW_widget_flat_#id#" style="min-width:385px !important; max-width:385px !important; min-height:508px; max-height:508px; border:#border#; color:#color#; #style#;" data-eqType="#eqType#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="dashboard">
 
 	<!-- Barre de titre personnalisée : logo, nom, dernière connexion et rafraichissement -->
 	<div class="mybmw-header">
@@ -7,7 +7,7 @@
 			<a href="#eqLink#" class="mybmw-header__name">#name_display# <span class="object_name">#object_name#</span></a>
 			<div class="mybmw-header__sub">Dernière connexion : <span class="Cmd#lastUpdate_id#"></span></div>
 		</div>
-		<button type="button" class="mybmw-refresh mybmw-cmd" data-cmd_id="#refresh_id#" title="Rafraichir"><i class="fas fa-sync-alt"></i></button>
+		<span class="mybmw-refresh mybmw-cmd cmd refresh" data-cmd_id="#refresh_id#" title="Rafraichir"><i class="fas fa-sync-alt"></i></span>
 	</div>
 
 	<div class="mybmw-body">
@@ -122,20 +122,20 @@
 
 
 		//----- Display options (Electric (BEV) / Combustion (ICE/MHEV/CONV) / Hybrid (PHEV))
-		// Hauteurs exactes (contenu à hauteurs fixes + 12px de marge en haut et en bas, cf. myBMW_dashboard_style_common.css)
-		var dashboard_height = 506;
+		// Hauteurs exactes (contenu à hauteurs fixes + 12px de marge et 1px de bordure en haut et en bas, cf. myBMW_dashboard_style_common.css)
+		var dashboard_height = 508;
 
 		if ( '#vehicle_type#id##' == 'PHEV' )  {
 			widget#id#.addClass('mybmw--hybrid');
 		}
 		if ( '#vehicle_type#id##' == 'BEV' )  {
 			widget#id#.find('.combustion_engine#id#').hide();
-			dashboard_height = 506;
+			dashboard_height = 508;
 		}
 		if ( '#vehicle_type#id##' == 'ICE' || '#vehicle_type#id##' == 'MHEV' || '#vehicle_type#id##' == 'CONV' )  {
 			widget#id#.find('.electric_engine#id#').hide();
 			widget#id#.find('.mybmw-action--electric').hide();
-			dashboard_height = 406;
+			dashboard_height = 408;
 		}
 		// Boutons masqués selon les capacités du véhicule (uniquement quand les actions seront disponibles)
 		if ( actionsAvailable#id# == true )  {
@@ -178,6 +178,8 @@
 			});
 		}
 
+		// Mécanisme natif : jeedom.cmd.execute retrouve le widget via l'élément .cmd[data-cmd_id] cliqué
+		// et fait tourner l'icône .cmd.refresh (classe spinning) jusqu'à la fin de l'action
 		widget#id#.on('click', '.mybmw-cmd', function () {
 			if ( $(this).prop('disabled') )  { return; }
 			jeedom.cmd.execute({id: $(this).data('cmd_id')});

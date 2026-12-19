@@ -5,7 +5,7 @@
 
 /* ---------- Conteneur ---------- */
 
-/* Même marge (12px) en haut, en bas et sur les côtés.
+/* Même marge (12px) en haut, en bas et sur les côtés, plus la bordure (1px).
    Toutes les hauteurs sont fixes : la hauteur du widget (dashboard_height dans le template) en découle exactement. */
 .myBMW_widget_flat {
 	display: flex !important;
@@ -17,6 +17,7 @@
 	text-align: left;
 	line-height: normal;
 	background: var(--mybmw-widget) !important;
+	border: 1px solid var(--mybmw-border) !important;		/* même bordure que les tuiles (remplace la bordure Jeedom #border#) */
 	border-radius: 18px !important;
 	box-shadow: var(--mybmw-shadow);
 }
@@ -93,12 +94,41 @@
 	color: #ffffff;
 	background: var(--mybmw-icon) !important;
 	border: 0;
-	border-radius: 50% !important;		/* le cœur Jeedom impose son arrondi sur tous les boutons */
+	border-radius: 50% !important;
 	cursor: pointer;
 }
 
 .myBMW_widget_flat .mybmw-refresh:hover {
 	filter: brightness(1.15);
+}
+
+/* Le bouton porte les classes natives "cmd refresh" (rotation de l'icône pendant les actions, gérée par Jeedom) :
+   on neutralise les styles du cœur prévus pour la petite icône de la barre de titre standard */
+div.eqLogic-widget.myBMW_widget_flat span.mybmw-refresh.cmd.refresh {
+	position: static !important;
+	display: grid !important;
+	place-items: center !important;
+	width: 32px !important;
+	height: 32px !important;
+	margin: 0 !important;
+	padding: 0 !important;				/* le cœur ajoute une marge interne à l'icône refresh standard : elle décentrait l'icône */
+	line-height: 0 !important;
+	text-align: center !important;
+}
+
+/* Icône dans une boîte carrée de 14px, sans marge ni décalage : centrée dans le rond, y compris pendant la rotation */
+div.eqLogic-widget.myBMW_widget_flat span.mybmw-refresh.cmd.refresh > i,
+div.eqLogic-widget.myBMW_widget_flat span.mybmw-refresh.cmd.refresh > i:hover {
+	position: static !important;
+	display: block !important;
+	width: 14px !important;
+	height: 14px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 13px !important;
+	line-height: 15px !important;
+	text-align: center !important;
+	color: #ffffff !important;
 }
 
 .myBMW_widget_flat .mybmw-body {
