@@ -6,7 +6,7 @@
 		<span class="mybmw-tag vehicle_type#id#"></span>
 		<span class="mybmw-header__spacer"></span>
 		<span class="mybmw-chip mybmw-header__update"><span class="mybmw-dot"></span><span>Dernière connexion avec le véhicule : <span class="Cmd#lastUpdate_id#"></span></span></span>
-		<button type="button" class="mybmw-btn mybmw-btn--primary mybmw-cmd cmd refresh" data-cmd_id="#refresh_id#" title="Rafraichir"><i class="fas fa-sync-alt"></i><span>Actualiser</span></button>
+		<button type="button" class="mybmw-btn mybmw-btn--primary cmd refresh" data-cmd_id="#refresh_id#" title="Rafraichir" onclick="jeedom.cmd.execute({id: #refresh_id#});"><i class="fas fa-sync-alt"></i><span>Actualiser</span></button>
 	</div>
 
 	<div class="mybmw-grid">
@@ -312,19 +312,19 @@
 		panel#id#.find('.actions_soon#id#').hide();
 	}
 
-	// Mécanisme natif : jeedom.cmd.execute retrouve le panel via l'élément .cmd[data-cmd_id] cliqué
-	// et fait tourner l'icône du bouton .cmd.refresh (classe spinning) jusqu'à la fin de l'action
-	panel#id#.on('click', '.mybmw-cmd', function () {
+	// Bouton Actualiser : exécuté par son onclick (jeedom.cmd.execute fait tourner l'icône .cmd.refresh pendant l'action).
+	// Les gestionnaires ci-dessous sont retirés avant d'être posés : si le script du panel est rejoué, une commande n'est lancée qu'une fois
+	panel#id#.off('click', '.mybmw-cmd').on('click', '.mybmw-cmd', function () {
 		if ( $(this).prop('disabled') )  { return; }
 		jeedom.cmd.execute({id: $(this).data('cmd_id')});
 	});
 
-	panel#id#.on('click', '.vehicleFinder_btn#id#', function () {
+	panel#id#.off('click', '.vehicleFinder_btn#id#').on('click', '.vehicleFinder_btn#id#', function () {
 		$('#md_modal').dialog({title: "Recherche Véhicule"});
 		$('#md_modal').load('index.php?v=d&plugin=myBMW&modal=VehicleFinder.myBMW&eqLogic_id='+'#id#').dialog('open');
 	});
 
-	panel#id#.on('click', '.sendPOI_btn#id#', function () {
+	panel#id#.off('click', '.sendPOI_btn#id#').on('click', '.sendPOI_btn#id#', function () {
 		$('body').append('<div class="mod_sendPOI mybmw-modal"/>');
 		$('.mod_sendPOI').dialog({
 				title: "Envoi POI",

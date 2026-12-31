@@ -7,7 +7,7 @@
 			<a href="#eqLink#" class="mybmw-header__name">#name_display# <span class="object_name">#object_name#</span></a>
 			<div class="mybmw-header__sub">Dernière connexion : <span class="Cmd#lastUpdate_id#"></span></div>
 		</div>
-		<span class="mybmw-refresh mybmw-cmd cmd refresh" data-cmd_id="#refresh_id#" title="Rafraichir"><i class="fas fa-sync-alt"></i></span>
+		<span class="mybmw-refresh cmd refresh cursor" data-cmd_id="#refresh_id#" title="Rafraichir" onclick="jeedom.cmd.execute({id: #refresh_id#});"><i class="fas fa-sync-alt"></i></span>
 	</div>
 
 	<div class="mybmw-body">
@@ -178,19 +178,19 @@
 			});
 		}
 
-		// Mécanisme natif : jeedom.cmd.execute retrouve le widget via l'élément .cmd[data-cmd_id] cliqué
-		// et fait tourner l'icône .cmd.refresh (classe spinning) jusqu'à la fin de l'action
-		widget#id#.on('click', '.mybmw-cmd', function () {
+		// Bouton Actualiser : exécuté par son onclick (jeedom.cmd.execute fait tourner l'icône .cmd.refresh pendant l'action).
+		// Les gestionnaires ci-dessous sont retirés avant d'être posés : si le script du widget est rejoué, une commande n'est lancée qu'une fois
+		widget#id#.off('click', '.mybmw-cmd').on('click', '.mybmw-cmd', function () {
 			if ( $(this).prop('disabled') )  { return; }
 			jeedom.cmd.execute({id: $(this).data('cmd_id')});
 		});
 
-		widget#id#.on('click', '.vehicleFinder_btn#id#', function () {
+		widget#id#.off('click', '.vehicleFinder_btn#id#').on('click', '.vehicleFinder_btn#id#', function () {
 			$('#md_modal').dialog({title: "Recherche Véhicule"});
 			$('#md_modal').load('index.php?v=d&plugin=myBMW&modal=VehicleFinder.myBMW&eqLogic_id='+'#id#').dialog('open');
 		});
 
-		widget#id#.on('click', '.sendPOI_btn#id#', function () {
+		widget#id#.off('click', '.sendPOI_btn#id#').on('click', '.sendPOI_btn#id#', function () {
 			$('body').append('<div class="mod_sendPOI mybmw-modal"/>');
 			$('.mod_sendPOI').dialog({
 					title: "Envoi POI",
