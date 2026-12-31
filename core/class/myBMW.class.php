@@ -459,6 +459,11 @@ class myBMW extends eqLogic {
 
 		$this->createCmd('drivingStats', 'Staistiques de conduite', 67, 'info', 'string');
 		$this->createCmd('trips', 'Trajets', 68, 'info', 'string');
+
+		$this->createCmd('tireFrontLeft_temperature', 'Température pneu avant gauche', 69, 'info', 'numeric');
+		$this->createCmd('tireFrontRight_temperature', 'Température pneu avant droit', 70, 'info', 'numeric');
+		$this->createCmd('tireRearLeft_temperature', 'Température pneu arrière gauche', 71, 'info', 'numeric');
+		$this->createCmd('tireRearRight_temperature', 'Température pneu arrière droit', 72, 'info', 'numeric');
 	}
 
 	/* fonction appelée pendant la séquence de sauvegarde avant l'insertion 
@@ -727,7 +732,7 @@ class myBMW extends eqLogic {
             'hood_state'               => 'vehicle.body.hood.isOpen',
             'moonroof_state'           => 'vehicle.cabin.sunroof.overallStatus',
 
-            /* ---- Pneumatiques (kPa, convertis en bar) ---- */
+            /* ---- Pneumatiques (pressions en kPa, converties en bar, et températures en °C) ---- */
             'tireFrontLeft_pressure'   => 'vehicle.chassis.axle.row1.wheel.left.tire.pressure',
             'tireFrontLeft_target'     => 'vehicle.chassis.axle.row1.wheel.left.tire.pressureTarget',
             'tireFrontRight_pressure'  => 'vehicle.chassis.axle.row1.wheel.right.tire.pressure',
@@ -736,6 +741,10 @@ class myBMW extends eqLogic {
             'tireRearLeft_target'      => 'vehicle.chassis.axle.row2.wheel.left.tire.pressureTarget',
             'tireRearRight_pressure'   => 'vehicle.chassis.axle.row2.wheel.right.tire.pressure',
             'tireRearRight_target'     => 'vehicle.chassis.axle.row2.wheel.right.tire.pressureTarget',
+            'tireFrontLeft_temperature' => 'vehicle.chassis.axle.row1.wheel.left.tire.temperature',
+            'tireFrontRight_temperature' => 'vehicle.chassis.axle.row1.wheel.right.tire.temperature',
+            'tireRearLeft_temperature' => 'vehicle.chassis.axle.row2.wheel.left.tire.temperature',
+            'tireRearRight_temperature' => 'vehicle.chassis.axle.row2.wheel.right.tire.temperature',
 
             /* ---- Charge ---- */
             'chargingStatus'           => 'vehicle.drivetrain.electricEngine.charging.status',
@@ -859,6 +868,9 @@ class myBMW extends eqLogic {
                 return $this->tdMessages($data);
         }
 
+        if (substr($id, -12) === '_temperature') {               // °C : 0 est une vraie valeur, on garde l'ancienne si absente
+            return $num ? round((float) $v, 1) : null;
+        }
         if (strpos($id, 'tire') === 0) {                         // kPa -> bar
             return $num ? round((float) $v / 100, 2) : ($full ? 0 : null);
         }

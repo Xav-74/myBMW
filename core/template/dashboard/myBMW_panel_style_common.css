@@ -737,10 +737,11 @@
 .myBMW_panel_flat .mybmw-tire__value {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 5px 9px;
+	gap: 5px;
+	padding: 5px 8px;
 	font-size: 14px;
 	font-weight: 600;
+	white-space: nowrap;
 	color: var(--mybmw-text);
 	background: var(--mybmw-inset);
 	border: 1px solid var(--mybmw-border);
@@ -757,6 +758,14 @@
 
 .myBMW_panel_flat .mybmw-tire__value.is-warning::before {
 	background: var(--mybmw-warn);
+}
+
+.myBMW_panel_flat .mybmw-tire__temperature {
+	padding-left: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--mybmw-muted);
+	border-left: 1px solid var(--mybmw-border);
 }
 
 /* ---------- Colonne 2 : actions ---------- */

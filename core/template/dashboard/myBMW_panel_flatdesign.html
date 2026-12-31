@@ -112,7 +112,7 @@
 				</div>
 			</div>
 
-			<!-- Informations : ouvrants et pression des pneus -->
+			<!-- Informations : ouvrants, pression et température des pneus -->
 			<div class="mybmw-card mybmw-info">
 				<div class="mybmw-card__title"><i class="fas fa-info-circle"></i>Informations<span class="mybmw-card__aside pressure_info#id#">Pression des pneus</span></div>
 
@@ -498,17 +498,32 @@
 		setDoorsWindowsDisplay#id#();
 	}
 
-	// Pression d'un pneu, en alerte si inférieure de plus de 0,2 bar à la consigne
-	var tireTargets#id# = {};
-	function setTirePressure#id#(cmd_id, value) {
-		var pressure = toNumber#id#(value);
-		var target = tireTargets#id#[cmd_id];
+	// Pastille d'un pneu : pression (en alerte si inférieure de plus de 0,2 bar à la consigne) et température si le véhicule la remonte
+	var tires#id# = {};
+	function updateTire#id#(pressure_id, key, value) {
+		var tire = tires#id#[pressure_id] = tires#id#[pressure_id] || {};
+		tire[key] = value;
+		if ( tire.pressure === undefined )  { return; }
+		var pressure = toNumber#id#(tire.pressure);
+		var target = toNumber#id#(tire.target);
+		var temperature = toNumber#id#(tire.temperature);
 		var low = !isNaN(pressure) && !isNaN(target) && target > 0 && pressure < target - 0.2;
-		panel#id#.find('.Cmd' + cmd_id).empty().append('<span class="mybmw-tire__value' + (low ? ' is-warning' : '') + '">' + value + ' bar</span>');
+		var html = '<span class="mybmw-tire__value' + (low ? ' is-warning' : '') + '">' + tire.pressure + ' bar';
+		if ( !isNaN(temperature) )  { html += '<span class="mybmw-tire__temperature">' + Math.round(temperature) + ' °C</span>'; }
+		panel#id#.find('.Cmd' + pressure_id).empty().append(html + '</span>');
+	}
+	function setTirePressure#id#(cmd_id, value) {
+		updateTire#id#(cmd_id, 'pressure', value);
 	}
 	function setTireTarget#id#(target_id, pressure_id, value) {
-		tireTargets#id#[pressure_id] = toNumber#id#(value);
-		panel#id#.find('.Cmd' + target_id).empty().append('<span title="Consigne gonflage : ' + value + ' bar"><span class="Cmd' + pressure_id + '"></span></span>');
+		panel#id#.find('.Cmd' + target_id).attr('title', 'Consigne gonflage : ' + value + ' bar');
+		updateTire#id#(pressure_id, 'target', value);
+	}
+	function setTireTemperature#id#(pressure_id, value) {
+		updateTire#id#(pressure_id, 'temperature', value);
+		if ( !isNaN(toNumber#id#(value)) )  {
+			panel#id#.find('.mybmw-card__aside.pressure_info#id#').text('Pression et température des pneus');
+		}
 	}
 
 
@@ -748,11 +763,17 @@
 		}
 		jeedom.cmd.update['#tireFrontLeft_pressure_id#']({display_value:'#tireFrontLeft_pressure#'});
 
+		jeedom.cmd.update['#tireFrontLeft_temperature_id#'] = function(_options) { setTireTemperature#id#('#tireFrontLeft_pressure_id#', _options.display_value); }
+		jeedom.cmd.update['#tireFrontLeft_temperature_id#']({display_value:'#tireFrontLeft_temperature#'});
+
 		jeedom.cmd.update['#tireFrontRight_target_id#'] = function(_options) { setTireTarget#id#('#tireFrontRight_target_id#', '#tireFrontRight_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireFrontRight_target_id#']({display_value:'#tireFrontRight_target#'});
 
 		jeedom.cmd.update['#tireFrontRight_pressure_id#'] = function(_options) { setTirePressure#id#('#tireFrontRight_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireFrontRight_pressure_id#']({display_value:'#tireFrontRight_pressure#'});
+
+		jeedom.cmd.update['#tireFrontRight_temperature_id#'] = function(_options) { setTireTemperature#id#('#tireFrontRight_pressure_id#', _options.display_value); }
+		jeedom.cmd.update['#tireFrontRight_temperature_id#']({display_value:'#tireFrontRight_temperature#'});
 
 		jeedom.cmd.update['#tireRearLeft_target_id#'] = function(_options) { setTireTarget#id#('#tireRearLeft_target_id#', '#tireRearLeft_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireRearLeft_target_id#']({display_value:'#tireRearLeft_target#'});
@@ -760,11 +781,17 @@
 		jeedom.cmd.update['#tireRearLeft_pressure_id#'] = function(_options) { setTirePressure#id#('#tireRearLeft_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireRearLeft_pressure_id#']({display_value:'#tireRearLeft_pressure#'});
 
+		jeedom.cmd.update['#tireRearLeft_temperature_id#'] = function(_options) { setTireTemperature#id#('#tireRearLeft_pressure_id#', _options.display_value); }
+		jeedom.cmd.update['#tireRearLeft_temperature_id#']({display_value:'#tireRearLeft_temperature#'});
+
 		jeedom.cmd.update['#tireRearRight_target_id#'] = function(_options) { setTireTarget#id#('#tireRearRight_target_id#', '#tireRearRight_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireRearRight_target_id#']({display_value:'#tireRearRight_target#'});
 
 		jeedom.cmd.update['#tireRearRight_pressure_id#'] = function(_options) { setTirePressure#id#('#tireRearRight_pressure_id#', _options.display_value); }
 		jeedom.cmd.update['#tireRearRight_pressure_id#']({display_value:'#tireRearRight_pressure#'});
+
+		jeedom.cmd.update['#tireRearRight_temperature_id#'] = function(_options) { setTireTemperature#id#('#tireRearRight_pressure_id#', _options.display_value); }
+		jeedom.cmd.update['#tireRearRight_temperature_id#']({display_value:'#tireRearRight_temperature#'});
 
 
 		//----- Messages Check Control -> voyants (la liste Services ci-dessous est inchangée)
