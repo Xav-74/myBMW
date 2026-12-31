@@ -68,7 +68,7 @@
 .myBMW_panel_flat .mybmw-card__title > i {
 	width: 16px;
 	text-align: center;
-	color: var(--mybmw-icon);
+	color: var(--mybmw-icon-text);
 }
 
 .myBMW_panel_flat .mybmw-card__aside {
@@ -89,7 +89,7 @@
 
 .myBMW_panel_flat .mybmw-label > i {
 	margin-right: 6px;
-	color: var(--mybmw-icon);
+	color: var(--mybmw-icon-text);
 }
 
 .myBMW_panel_flat .mybmw-value {
@@ -604,13 +604,33 @@
 	width: 42px;
 	height: 42px;
 	font-size: 18px;
-	color: var(--mybmw-icon);
+	color: var(--mybmw-icon-text);
 	background: var(--mybmw-icon-bg);
 	border-radius: 12px;
 }
 
-.myBMW_panel_flat .mybmw-status__icon img {
+/* Portes et fenêtres : image utilisée comme forme, de la couleur des autres icônes de la tuile (alerte comprise) */
+.myBMW_panel_flat .mybmw-status__mask {
+	display: block;
+	width: 26px;
 	height: 20px;
+	background-color: currentColor;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.myBMW_panel_flat .mybmw-status__mask--doors {
+	-webkit-mask-image: url(../../img/doors_blue.png);
+	mask-image: url(../../img/doors_blue.png);
+}
+
+.myBMW_panel_flat .mybmw-status__mask--windows {
+	-webkit-mask-image: url(../../img/windows_blue.png);
+	mask-image: url(../../img/windows_blue.png);
 }
 
 .myBMW_panel_flat .mybmw-status__value {
@@ -827,7 +847,7 @@
 	place-items: center;
 	width: 36px;
 	height: 36px;
-	color: var(--mybmw-icon);
+	color: var(--mybmw-icon-text);
 	background: var(--mybmw-icon-bg);
 	border-radius: 10px;
 }

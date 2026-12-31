@@ -23,9 +23,10 @@
 	/* Jauges, barres et graphiques */
 	--mybmw-track: #262b34;
 
-	/* Icônes des tuiles, bouton Actualiser (bleu myBMW) */
+	/* Bleu myBMW : fonds pleins (bouton Actualiser, boutons) et fond des icônes */
 	--mybmw-icon: #3a5a7a;
 	--mybmw-icon-bg: rgba(58, 90, 122, 0.28);
+	--mybmw-icon-text: #8fb0d3;		/* icônes sans fond plein (titres, libellés, tuiles d'état) : plus clair pour rester lisible sur fond sombre */
 
 	/* Accent (jauges, badges) */
 	--mybmw-accent: #4f7ba6;

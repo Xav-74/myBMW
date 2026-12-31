@@ -31,9 +31,10 @@
 	--mybmw-track: #cbd2dc;
 	--mybmw-grid: rgba(15, 23, 42, 0.08);
 
-	/* Icônes des tuiles, bouton Actualiser (bleu myBMW) */
+	/* Bleu myBMW : fonds pleins (bouton Actualiser, boutons) et fond des icônes */
 	--mybmw-icon: #3a5a7a;
 	--mybmw-icon-bg: rgba(58, 90, 122, 0.16);		/* un peu plus marqué pour rester visible sur les tuiles grises */
+	--mybmw-icon-text: #3a5a7a;		/* icônes sans fond plein (titres, libellés, tuiles d'état, services) : même bleu que les fonds pleins */
 
 	/* Accent (jauges, badges) */
 	--mybmw-accent: #3a5a7a;
