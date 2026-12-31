@@ -210,6 +210,24 @@
 	filter: brightness(1.1);
 }
 
+/* Le bouton Actualiser porte les classes natives "cmd refresh" (rotation de l'icône pendant l'action, gérée par Jeedom) :
+   on neutralise les styles du cœur prévus pour la petite icône de la barre de titre standard */
+div.eqLogic-widget.myBMW_panel_flat button.mybmw-btn--primary.cmd.refresh {
+	margin: 0 !important;
+}
+
+/* Icône dans une boîte carrée de 14px : elle tourne sur elle-même sans décaler le texte */
+div.eqLogic-widget.myBMW_panel_flat button.mybmw-btn--primary.cmd.refresh > i,
+div.eqLogic-widget.myBMW_panel_flat button.mybmw-btn--primary.cmd.refresh > i:hover {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	font-size: 13px !important;
+	line-height: 14px;
+	text-align: center;
+	color: #ffffff !important;
+}
+
 /* ---------- En-tête ---------- */
 
 .myBMW_panel_flat .mybmw-header {
