@@ -275,7 +275,9 @@
 
 
 		//----- Events
-		$('body').on('changeThemeEvent', function (event,theme) {
+		// Événement nommé pour ce véhicule et retiré avant d'être reposé : si le script du widget est rejoué, un seul gestionnaire reste actif
+		$('body').off('changeThemeEvent.myBMWwidget#id#').on('changeThemeEvent.myBMWwidget#id#', function (event,theme) {
+			if ( $('.myBMW_widget_flat_#id#').length == 0 )  { return; }		// widget plus affiché (changement de page)
 			setTheme#id#();
 		});
 

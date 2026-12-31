@@ -530,7 +530,9 @@
 
 
 	//----- Events
-	$('body').on('changeThemeEvent', function (event,theme) {
+	// Événement nommé pour ce véhicule et retiré avant d'être reposé : si le script du panel est rejoué, un seul gestionnaire reste actif
+	$('body').off('changeThemeEvent.myBMWpanel#id#').on('changeThemeEvent.myBMWpanel#id#', function (event,theme) {
+		if ( $('.myBMW_panel_flat_#id#').length == 0 )  { return; }		// panel plus affiché (changement de page)
 		theme_jeedom = setTheme#id#();
 	});
 
